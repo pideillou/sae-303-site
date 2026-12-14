@@ -1,0 +1,799 @@
+{
+ "resume": {
+  "periode": "1951-2025",
+  "seuil_rapport": 2.0,
+  "couverture_minimale": 0.9,
+  "jours_exclus": [
+   "1951-01-01"
+  ],
+  "annees_retenues": 63,
+  "annees_exclues": [
+   1982,
+   1983,
+   1984,
+   1985,
+   1986,
+   1987,
+   1988,
+   1989,
+   1990,
+   1991,
+   1992,
+   1993
+  ],
+  "annees_seuil_atteint": 47,
+  "part_seuil_atteint": 0.746,
+  "rapport_median": 2.95,
+  "marge_95": [
+   2.26,
+   3.4
+  ],
+  "bootstrap": {
+   "tirages": 10000,
+   "niveau": 0.95,
+   "graine": 2026
+  },
+  "rapport_min": 0.92,
+  "rapport_max": 10.2,
+  "verdict_d3_11": "confirmée",
+  "calibrage_seuil_d3_12": {
+   "paires": 1953,
+   "hivers_entre_eux_median": 1.51,
+   "hivers_entre_eux_3e_quartile": 2.02,
+   "etes_entre_eux_median": 1.54,
+   "etes_entre_eux_3e_quartile": 2.08
+  }
+ },
+ "annees": [
+  {
+   "annee": 1951,
+   "hiver_m3_s": 85.97,
+   "ete_m3_s": 32.68,
+   "rapport": 2.63,
+   "jours_hiver": "89/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1952,
+   "hiver_m3_s": 71.42,
+   "ete_m3_s": 7.0,
+   "rapport": 10.2,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1953,
+   "hiver_m3_s": 90.84,
+   "ete_m3_s": 12.31,
+   "rapport": 7.38,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1954,
+   "hiver_m3_s": 26.26,
+   "ete_m3_s": 16.66,
+   "rapport": 1.58,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1955,
+   "hiver_m3_s": 107.1,
+   "ete_m3_s": 14.73,
+   "rapport": 7.27,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1956,
+   "hiver_m3_s": 31.93,
+   "ete_m3_s": 22.34,
+   "rapport": 1.43,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1957,
+   "hiver_m3_s": 48.08,
+   "ete_m3_s": 16.92,
+   "rapport": 2.84,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1958,
+   "hiver_m3_s": 51.49,
+   "ete_m3_s": 49.96,
+   "rapport": 1.03,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1959,
+   "hiver_m3_s": 76.49,
+   "ete_m3_s": 12.76,
+   "rapport": 6.0,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1960,
+   "hiver_m3_s": 79.73,
+   "ete_m3_s": 21.46,
+   "rapport": 3.71,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1961,
+   "hiver_m3_s": 93.3,
+   "ete_m3_s": 15.45,
+   "rapport": 6.04,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1962,
+   "hiver_m3_s": 90.51,
+   "ete_m3_s": 15.97,
+   "rapport": 5.67,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1963,
+   "hiver_m3_s": 45.01,
+   "ete_m3_s": 44.35,
+   "rapport": 1.01,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1964,
+   "hiver_m3_s": 36.72,
+   "ete_m3_s": 12.44,
+   "rapport": 2.95,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1965,
+   "hiver_m3_s": 31.97,
+   "ete_m3_s": 18.49,
+   "rapport": 1.73,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1966,
+   "hiver_m3_s": 139.41,
+   "ete_m3_s": 24.78,
+   "rapport": 5.62,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1967,
+   "hiver_m3_s": 101.11,
+   "ete_m3_s": 15.8,
+   "rapport": 6.4,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1968,
+   "hiver_m3_s": 85.91,
+   "ete_m3_s": 26.37,
+   "rapport": 3.26,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1969,
+   "hiver_m3_s": 76.85,
+   "ete_m3_s": 34.37,
+   "rapport": 2.24,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1970,
+   "hiver_m3_s": 111.82,
+   "ete_m3_s": 22.23,
+   "rapport": 5.03,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1971,
+   "hiver_m3_s": 47.78,
+   "ete_m3_s": 41.38,
+   "rapport": 1.15,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1972,
+   "hiver_m3_s": 41.01,
+   "ete_m3_s": 19.58,
+   "rapport": 2.09,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1973,
+   "hiver_m3_s": 52.48,
+   "ete_m3_s": 23.67,
+   "rapport": 2.22,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1974,
+   "hiver_m3_s": 75.29,
+   "ete_m3_s": 11.7,
+   "rapport": 6.44,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1975,
+   "hiver_m3_s": 77.18,
+   "ete_m3_s": 19.89,
+   "rapport": 3.88,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1976,
+   "hiver_m3_s": 49.97,
+   "ete_m3_s": 10.41,
+   "rapport": 4.8,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1977,
+   "hiver_m3_s": 115.45,
+   "ete_m3_s": 55.08,
+   "rapport": 2.1,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1978,
+   "hiver_m3_s": 82.66,
+   "ete_m3_s": 26.03,
+   "rapport": 3.18,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1979,
+   "hiver_m3_s": 58.8,
+   "ete_m3_s": 26.42,
+   "rapport": 2.23,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1980,
+   "hiver_m3_s": 91.85,
+   "ete_m3_s": 35.05,
+   "rapport": 2.62,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1981,
+   "hiver_m3_s": 84.71,
+   "ete_m3_s": 39.16,
+   "rapport": 2.16,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1982,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "31/90",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1983,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/90",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1984,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/91",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1985,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/90",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1986,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/90",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1987,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/90",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1988,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/91",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1989,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/90",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1990,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/90",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1991,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/90",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1992,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/91",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1993,
+   "hiver_m3_s": null,
+   "ete_m3_s": null,
+   "rapport": null,
+   "jours_hiver": "0/90",
+   "jours_ete": "0/92",
+   "retenue": false,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1994,
+   "hiver_m3_s": 146.41,
+   "ete_m3_s": 29.39,
+   "rapport": 4.98,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1995,
+   "hiver_m3_s": 116.97,
+   "ete_m3_s": 19.8,
+   "rapport": 5.91,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1996,
+   "hiver_m3_s": 73.67,
+   "ete_m3_s": 14.9,
+   "rapport": 4.95,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1997,
+   "hiver_m3_s": 56.88,
+   "ete_m3_s": 34.1,
+   "rapport": 1.67,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 1998,
+   "hiver_m3_s": 76.05,
+   "ete_m3_s": 20.44,
+   "rapport": 3.72,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 1999,
+   "hiver_m3_s": 61.19,
+   "ete_m3_s": 19.38,
+   "rapport": 3.16,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2000,
+   "hiver_m3_s": 77.82,
+   "ete_m3_s": 27.56,
+   "rapport": 2.82,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2001,
+   "hiver_m3_s": 72.24,
+   "ete_m3_s": 42.48,
+   "rapport": 1.7,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 2002,
+   "hiver_m3_s": 39.46,
+   "ete_m3_s": 26.56,
+   "rapport": 1.49,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 2003,
+   "hiver_m3_s": 88.24,
+   "ete_m3_s": 15.38,
+   "rapport": 5.74,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2004,
+   "hiver_m3_s": 77.89,
+   "ete_m3_s": 22.99,
+   "rapport": 3.39,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2005,
+   "hiver_m3_s": 45.44,
+   "ete_m3_s": 14.97,
+   "rapport": 3.04,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2006,
+   "hiver_m3_s": 37.34,
+   "ete_m3_s": 16.19,
+   "rapport": 2.31,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2007,
+   "hiver_m3_s": 61.1,
+   "ete_m3_s": 40.59,
+   "rapport": 1.51,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 2008,
+   "hiver_m3_s": 56.02,
+   "ete_m3_s": 35.93,
+   "rapport": 1.56,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 2009,
+   "hiver_m3_s": 53.05,
+   "ete_m3_s": 20.59,
+   "rapport": 2.58,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2010,
+   "hiver_m3_s": 56.63,
+   "ete_m3_s": 39.56,
+   "rapport": 1.43,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 2011,
+   "hiver_m3_s": 36.84,
+   "ete_m3_s": 12.31,
+   "rapport": 2.99,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2012,
+   "hiver_m3_s": 59.95,
+   "ete_m3_s": 26.5,
+   "rapport": 2.26,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2013,
+   "hiver_m3_s": 94.86,
+   "ete_m3_s": 33.63,
+   "rapport": 2.82,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2014,
+   "hiver_m3_s": 82.06,
+   "ete_m3_s": 24.12,
+   "rapport": 3.4,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2015,
+   "hiver_m3_s": 52.32,
+   "ete_m3_s": 15.23,
+   "rapport": 3.44,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2016,
+   "hiver_m3_s": 61.46,
+   "ete_m3_s": 32.54,
+   "rapport": 1.89,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 2017,
+   "hiver_m3_s": 16.89,
+   "ete_m3_s": 18.42,
+   "rapport": 0.92,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 2018,
+   "hiver_m3_s": 107.08,
+   "ete_m3_s": 25.19,
+   "rapport": 4.25,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2019,
+   "hiver_m3_s": 29.7,
+   "ete_m3_s": 16.48,
+   "rapport": 1.8,
+   "jours_hiver": "89/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 2020,
+   "hiver_m3_s": 91.88,
+   "ete_m3_s": 17.75,
+   "rapport": 5.17,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2021,
+   "hiver_m3_s": 102.6,
+   "ete_m3_s": 30.49,
+   "rapport": 3.37,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2022,
+   "hiver_m3_s": 59.98,
+   "ete_m3_s": 16.44,
+   "rapport": 3.65,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2023,
+   "hiver_m3_s": 29.81,
+   "ete_m3_s": 16.64,
+   "rapport": 1.79,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": false
+  },
+  {
+   "annee": 2024,
+   "hiver_m3_s": 94.1,
+   "ete_m3_s": 42.91,
+   "rapport": 2.19,
+   "jours_hiver": "91/91",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  },
+  {
+   "annee": 2025,
+   "hiver_m3_s": 82.82,
+   "ete_m3_s": 14.33,
+   "rapport": 5.78,
+   "jours_hiver": "90/90",
+   "jours_ete": "92/92",
+   "retenue": true,
+   "seuil_atteint": true
+  }
+ ]
+}

@@ -1,0 +1,699 @@
+/* Eau et climat à Limoges : feuille de style commune */
+
+:root {
+  --texte: #1a1a1a;
+  --texte-2: #444444;
+  --texte-3: #5e5e5e;
+  --texte-4: #6b6b6b;
+  --fond: #ffffff;
+  --fond-doux: #f3f6f9;
+  --bordure: #e2e2e2;
+  --accent: #185fa5;
+  --hiver: #257de0;
+  --ete: #e2621f;
+  --trait: #7a7a7a;
+  --grille: #e7e7e7;
+  --rayon: 8px;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--police);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem);
+}
+
+h2 {
+  font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.conteneur {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+@media (min-width: 48em) {
+  .conteneur {
+    padding: 0 4rem;
+  }
+}
+
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  padding: 0.5rem 1rem;
+  background: var(--texte);
+  color: var(--fond);
+  border-radius: var(--rayon);
+  z-index: 10;
+}
+
+.evitement:focus {
+  top: 1rem;
+}
+
+/* En-tête */
+
+.entete {
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete__interieur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.marque__logo {
+  fill: var(--accent);
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation a {
+  color: var(--texte);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.navigation a:hover {
+  text-decoration: underline;
+}
+
+/* Contenu */
+
+.contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+.introduction {
+  max-width: 54rem;
+}
+
+.surtitre {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.chapeau {
+  font-size: 1.125rem;
+  color: var(--texte-2);
+}
+
+/* Badges */
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.badge--confirmee {
+  background: #eaf3de;
+  color: #27500a;
+}
+
+.badge--nuancee {
+  background: #faeeda;
+  color: #633806;
+}
+
+.badge--refutee {
+  background: #fcebeb;
+  color: #791f1f;
+}
+
+.badge--en-cours {
+  background: #e6f1fb;
+  color: #0c447c;
+}
+
+.badge--abandonnee {
+  background: #efefef;
+  color: #444444;
+}
+
+/* Cartes des thèses */
+
+.grille-theses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.carte--cliquable:hover {
+  border-color: var(--accent);
+}
+
+.carte__entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.carte__numero {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--texte-3);
+}
+
+.carte__titre {
+  margin: 0.25rem 0 0;
+}
+
+.carte__lien {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.carte__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+}
+
+.carte__resume {
+  color: var(--texte-3);
+  margin: 0;
+}
+
+.carte__action {
+  color: var(--accent);
+  font-weight: 500;
+  margin: auto 0 0;
+}
+
+.carte__a-venir {
+  color: var(--texte-4);
+  font-size: 0.875rem;
+  margin: auto 0 0;
+}
+
+/* Étapes de la méthode */
+
+.etapes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.etape {
+  counter-increment: etape;
+}
+
+.etape::before {
+  content: counter(etape);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: #e6f1fb;
+  color: #0c447c;
+  font-weight: 600;
+}
+
+.etape p {
+  color: var(--texte-3);
+}
+
+.sources {
+  padding-left: 1.25rem;
+}
+
+.sources li {
+  margin-bottom: 0.5rem;
+}
+
+/* Page d'une thèse */
+
+.ariane {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--texte-3);
+}
+
+.ariane li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+}
+
+.statut {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--texte-3);
+}
+
+.contenu > nav:first-child + .introduction {
+  margin-top: -2rem;
+}
+
+.verdict {
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.verdict p {
+  margin: 0;
+}
+
+.verdict--nuancee {
+  background: #faeeda;
+  color: #633806;
+}
+
+.verdict--confirmee {
+  background: #eaf3de;
+  color: #27500a;
+}
+
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chiffre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  border-radius: var(--rayon);
+  background: var(--fond-doux);
+}
+
+.chiffre__libelle,
+.chiffre__note {
+  font-size: 0.875rem;
+  color: var(--texte-3);
+}
+
+.chiffre__valeur {
+  font-size: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Graphique */
+
+.graphique__aide {
+  color: var(--texte-3);
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--texte-3);
+}
+
+.legende li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.forme-hiver {
+  fill: var(--hiver);
+}
+
+.forme-ete {
+  fill: var(--ete);
+}
+
+.trait-atteint,
+.trait-non-atteint {
+  stroke: var(--trait);
+  stroke-width: 2;
+}
+
+.trait-non-atteint {
+  stroke-width: 1.5;
+  stroke-dasharray: 2 3;
+}
+
+.graphique__figure {
+  margin: 0;
+}
+
+.graphique__zone {
+  position: relative;
+  min-height: 16rem;
+}
+
+.graphique__zone svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.graphique__attente {
+  color: var(--texte-3);
+}
+
+.axe text {
+  fill: var(--texte-3);
+  font-size: 12px;
+  font-family: var(--police);
+}
+
+.axe .domain {
+  stroke: #c2c2c2;
+}
+
+.grille line {
+  stroke: var(--grille);
+}
+
+.grille .domain {
+  display: none;
+}
+
+.trou rect {
+  fill: #f1f1f1;
+}
+
+.trou text {
+  fill: var(--texte-3);
+  font-size: 12px;
+  font-family: var(--police);
+}
+
+.annee {
+  cursor: pointer;
+}
+
+.annee .cible {
+  fill: transparent;
+}
+
+.annee.est-active .cible {
+  fill: rgba(24, 95, 165, 0.08);
+}
+
+.infobulle {
+  min-height: 1.6em;
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--texte-2);
+}
+
+.source {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--texte-4);
+}
+
+/* Curseur */
+
+.curseur {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+}
+
+.curseur__libelle {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.curseur__libelle output {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.curseur input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 0;
+}
+
+.curseur__bornes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--texte-3);
+}
+
+.curseur__resultat {
+  margin-top: 0.5rem;
+  color: var(--texte-2);
+}
+
+.zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tableau des valeurs */
+
+.tableau {
+  margin-top: 1.5rem;
+}
+
+.tableau summary {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border: 1px solid #b3b3b3;
+  border-radius: var(--rayon);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tableau summary:hover {
+  border-color: var(--accent);
+}
+
+.tableau__defilement {
+  max-height: 24rem;
+  margin-top: 1rem;
+  overflow: auto;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+caption {
+  padding: 0.75rem;
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--texte-3);
+}
+
+th,
+td {
+  padding: 0.4rem 0.75rem;
+  text-align: right;
+  border-top: 1px solid var(--bordure);
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--fond-doux);
+}
+
+/* Méthode et limites */
+
+.colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem 3rem;
+}
+
+.puces {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--texte-2);
+}
+
+.puces li {
+  margin-bottom: 0.5rem;
+}
+
+.lien-journal {
+  font-weight: 500;
+  margin: 0;
+}
+
+.suite {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--bordure);
+  font-weight: 500;
+}
+
+/* Pied de page */
+
+.pied {
+  background: var(--fond-doux);
+  font-size: 0.9375rem;
+  color: var(--texte-3);
+}
+
+.pied__interieur {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.pied p {
+  margin: 0 0 0.25rem;
+}
+
+.pied__auteurs {
+  font-weight: 500;
+  color: var(--texte);
+}
+
+@media (min-width: 48em) {
+  .pied__liens {
+    text-align: right;
+  }
+}

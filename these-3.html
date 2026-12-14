@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thèse 3 : la Vienne coule-t-elle beaucoup plus fort en hiver qu'en été ? | Eau et climat à Limoges</title>
+  <meta name="description" content="Débit moyen de chaque hiver et de chaque été de la Vienne au Palais-sur-Vienne, de 1951 à 2025. Verdict nuancé : tout dépend de ce que l'on appelle « beaucoup ».">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/vendor/d3.v7.9.0.min.js" defer></script>
+  <script src="assets/js/these3.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="marque" href="index.html">
+        <svg class="marque__logo" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M10 1C10 1 2 10.5 2 15.5a8 8 0 0 0 16 0C18 10.5 10 1 10 1Z"/></svg>
+        Eau et climat à Limoges
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="navigation">
+          <li><a href="index.html#theses">Les thèses</a></li>
+          <li><a href="index.html#methode">Méthode</a></li>
+          <li><a href="index.html#sources">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="conteneur contenu">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="ariane">
+        <li><a href="index.html">Accueil</a></li>
+        <li><span aria-current="page">Thèse 3</span></li>
+      </ol>
+    </nav>
+
+    <section class="introduction" aria-labelledby="titre-these">
+      <p class="statut"><span>Thèse 3</span> <span class="badge badge--nuancee">Nuancée</span></p>
+      <h1 id="titre-these">« La Vienne coule beaucoup plus fort en hiver qu'en été »</h1>
+      <p class="chapeau">Nous avons comparé le débit moyen de chaque hiver et de chaque été de la Vienne au Palais-sur-Vienne, juste en amont de Limoges, de 1951 à 2025.</p>
+    </section>
+
+    <section class="verdict verdict--nuancee" aria-labelledby="titre-verdict">
+      <h2 id="titre-verdict">Verdict : thèse nuancée</h2>
+      <p>L'hiver coule nettement plus fort que l'été : une année sur deux, au moins <span data-valeur="mediane">2,95</span> fois plus. Mais le verdict dépend de ce que l'on appelle « beaucoup ». Si « beaucoup » veut dire 2 fois plus, la thèse est confirmée. À partir de <span data-valeur="marge-bas">2,26</span> fois, la marge d'incertitude contient le seuil et le verdict devient nuancé. Au-delà de <span data-valeur="marge-haut">3,40</span> fois, la thèse serait réfutée.</p>
+    </section>
+
+    <section aria-labelledby="titre-chiffres">
+      <h2 id="titre-chiffres" class="visuellement-cache">Chiffres clés</h2>
+      <ul class="chiffres">
+        <li class="chiffre">
+          <span class="chiffre__libelle">Rapport médian hiver / été</span>
+          <span class="chiffre__valeur" data-valeur="mediane">2,95</span>
+          <span class="chiffre__note">une année sur deux, l'hiver coule au moins autant de fois plus fort</span>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre__libelle">Marge d'incertitude à 95 %</span>
+          <span class="chiffre__valeur"><span data-valeur="marge-bas">2,26</span> à <span data-valeur="marge-haut">3,40</span></span>
+          <span class="chiffre__note">le verdict dépend du seuil choisi</span>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre__libelle">Années au-dessus du seuil de 2</span>
+          <span class="chiffre__valeur"><span data-valeur="annees-seuil-2">47</span> sur <span data-valeur="annees">63</span></span>
+          <span class="chiffre__note">pas de mesures de 1982 à 1993</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="graphique" aria-labelledby="titre-graphique">
+      <h2 id="titre-graphique">Le débit d'hiver et d'été, année par année</h2>
+      <p class="graphique__aide">Chaque trait relie l'hiver et l'été d'une même année. Plus le trait est long, plus l'écart est grand. Survolez ou touchez une année pour voir ses valeurs.</p>
+
+      <ul class="legende" aria-label="Légende du graphique">
+        <li><svg width="12" height="12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="5" class="forme-hiver"/></svg> Hiver (décembre à février)</li>
+        <li><svg width="12" height="12" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="9" height="9" class="forme-ete"/></svg> Été (juin à août)</li>
+        <li><svg width="20" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="20" y2="6" class="trait-atteint"/></svg> L'hiver atteint le seuil</li>
+        <li><svg width="20" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="20" y2="6" class="trait-non-atteint"/></svg> L'hiver reste sous le seuil</li>
+      </ul>
+
+      <figure class="graphique__figure">
+        <div id="graphique" class="graphique__zone">
+          <p class="graphique__attente">Chargement du graphique…</p>
+        </div>
+        <p id="infobulle" class="infobulle" aria-live="polite"></p>
+        <figcaption class="source">Source : Hub'Eau, données du Service central Vigicrues, station L040061001 (Palais-sur-Vienne), téléchargées le 8 décembre 2026. Débits moyens saisonniers en m³/s.</figcaption>
+      </figure>
+
+      <div class="curseur">
+        <p class="curseur__libelle"><label for="seuil">Seuil de « beaucoup plus fort » :</label> <output id="seuil-valeur" for="seuil">2,0</output> fois</p>
+        <input type="range" id="seuil" name="seuil" min="1.5" max="3" step="0.1" value="2" aria-describedby="seuil-resultat">
+        <div class="curseur__bornes" aria-hidden="true"><span>1,5</span><span>3</span></div>
+        <p id="seuil-resultat" class="curseur__resultat" aria-live="polite"><span data-valeur="annees-seuil">47</span> années sur <span data-valeur="annees">63</span> dépassent ce seuil. Verdict avec ce seuil : <strong data-valeur="verdict-seuil">confirmée</strong>.</p>
+        <ul class="zones" aria-label="Verdict selon le seuil">
+          <li class="badge badge--confirmee">Confirmée jusqu'à <span data-valeur="marge-bas">2,26</span> fois</li>
+          <li class="badge badge--nuancee">Nuancée de <span data-valeur="marge-bas">2,26</span> à <span data-valeur="marge-haut">3,40</span> fois</li>
+          <li class="badge badge--refutee">Réfutée au-delà de <span data-valeur="marge-haut">3,40</span> fois</li>
+        </ul>
+      </div>
+
+      <details class="tableau">
+        <summary>Afficher le tableau des valeurs</summary>
+        <div class="tableau__defilement">
+          <table>
+            <caption>Débit moyen de chaque hiver et de chaque été, en m³/s, et rapport entre les deux</caption>
+            <thead>
+              <tr><th scope="col">Année</th><th scope="col">Hiver</th><th scope="col">Été</th><th scope="col">Rapport</th></tr>
+            </thead>
+            <tbody id="tableau-corps">
+              <tr><td colspan="4">Le tableau se remplit au chargement des données.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <div class="colonnes">
+      <section aria-labelledby="titre-methode">
+        <h2 id="titre-methode">Notre méthode</h2>
+        <ul class="puces">
+          <li>Hiver : décembre de l'année précédente, janvier et février. Été : juin, juillet et août.</li>
+          <li>Pour chaque année, nous divisons le débit moyen de l'hiver par celui de l'été.</li>
+          <li>Le seuil de 2 a été fixé le 7 décembre 2026, avant tout calcul. Il dépasse l'écart habituel entre deux hivers, qui est de <span data-valeur="ecart-hivers">1,51</span> fois en médiane.</li>
+          <li>Le verdict repose sur la médiane des <span data-valeur="annees">63</span> années et sur sa marge d'incertitude, calculée en tirant 10 000 fois les années au hasard.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="titre-limites">
+        <h2 id="titre-limites">Les limites</h2>
+        <ul class="puces">
+          <li>Les barrages, dont celui de Vassivière, soutiennent le débit d'été. L'écart naturel entre les saisons est sans doute plus grand.</li>
+          <li>Le calcul repose sur une seule station, juste en amont de Limoges.</li>
+          <li>La station n'a aucune mesure de 1982 à 1993.</li>
+        </ul>
+      </section>
+    </div>
+
+
+    <nav class="suite" aria-label="Autres thèses">
+      <a href="index.html#theses">← Toutes les thèses</a>
+    </nav>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied__interieur">
+      <div>
+        <p class="pied__auteurs">Justine Segrestan et Paul Pideill</p>
+        <p>BUT MMI, IUT du Limousin. SAÉ 3.03, décembre 2026.</p>
+      </div>
+      <div class="pied__liens">
+        <p>Données : Hub'Eau, Météo-France, Geod'air</p>
+        <p>Code, journaux et IAgraphie dans le dépôt du projet</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
