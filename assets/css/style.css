@@ -513,6 +513,13 @@ a:hover {
   cursor: pointer;
 }
 
+.annee.sous-seuil line,
+.annee.sous-seuil .forme-hiver,
+.annee.sous-seuil .forme-ete,
+.legende__estompee svg {
+  opacity: 0.25;
+}
+
 .annee .cible {
   fill: transparent;
 }

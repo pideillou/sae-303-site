@@ -93,6 +93,7 @@
       .attr("text-anchor", "end").attr("fill", "#5e5e5e").attr("font-size", 12).text("m³/s");
 
     const groupes = svg.append("g").selectAll("g").data(annees).join("g").attr("class", "annee");
+    etat.groupes = groupes;
     groupes.append("rect").attr("class", "cible")
       .attr("x", (a) => x(a.annee) - pas / 2).attr("width", pas)
       .attr("y", marges.haut).attr("height", hauteur - marges.haut - marges.bas);
@@ -121,8 +122,10 @@
   function appliquerSeuil(etat) {
     const seuil = Number(curseur.value);
     sortieSeuil.textContent = nombre(seuil, 1);
+    remplir("seuil", nombre(seuil, 1));
     if (etat.traits) {
       etat.traits.attr("class", (a) => (a.rapport >= seuil ? "trait-atteint" : "trait-non-atteint"));
+      etat.groupes.classed("sous-seuil", (a) => a.rapport < seuil);
     }
     remplir("annees-seuil", etat.annees.filter((a) => a.rapport >= seuil).length);
     remplir("verdict-seuil", verdict(seuil, etat.marge));
@@ -155,14 +158,14 @@
       const etat = {
         annees: donnees.annees.filter((a) => a.retenue),
         marge: resume.marge_95,
-        traits: null
+        traits: null,
+        groupes: null
       };
 
       remplir("mediane", nombre(resume.rapport_median, 2));
       remplir("marge-bas", nombre(resume.marge_95[0], 2));
       remplir("marge-haut", nombre(resume.marge_95[1], 2));
       remplir("annees", etat.annees.length);
-      remplir("annees-seuil-2", etat.annees.filter((a) => a.rapport >= 2).length);
       remplir("ecart-hivers", nombre(resume.calibrage_seuil_d3_12.hivers_entre_eux_median, 2));
       remplirTableau(etat.annees);
 

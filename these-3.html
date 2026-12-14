@@ -44,7 +44,7 @@
 
     <section class="verdict verdict--nuancee" aria-labelledby="titre-verdict">
       <h2 id="titre-verdict">Verdict : thèse nuancée</h2>
-      <p>L'hiver coule nettement plus fort que l'été : une année sur deux, au moins <span data-valeur="mediane">2,95</span> fois plus. Mais le verdict dépend de ce que l'on appelle « beaucoup ». Si « beaucoup » veut dire 2 fois plus, la thèse est confirmée. À partir de <span data-valeur="marge-bas">2,26</span> fois, la marge d'incertitude contient le seuil et le verdict devient nuancé. Au-delà de <span data-valeur="marge-haut">3,40</span> fois, la thèse serait réfutée.</p>
+      <p>L'hiver coule nettement plus fort que l'été : une année sur deux, il coule au moins <span data-valeur="mediane">2,95</span> fois plus fort. Mais tout dépend de ce que l'on appelle « beaucoup ». Si « beaucoup » veut dire 2 fois plus fort, la thèse est confirmée. Si l'on place la barre entre <span data-valeur="marge-bas">2,26</span> et <span data-valeur="marge-haut">3,40</span> fois, nos données ne permettent pas de trancher. Au-delà de <span data-valeur="marge-haut">3,40</span> fois, la thèse serait fausse.</p>
     </section>
 
     <section aria-labelledby="titre-chiffres">
@@ -53,30 +53,30 @@
         <li class="chiffre">
           <span class="chiffre__libelle">Rapport médian hiver / été</span>
           <span class="chiffre__valeur" data-valeur="mediane">2,95</span>
-          <span class="chiffre__note">une année sur deux, l'hiver coule au moins autant de fois plus fort</span>
+          <span class="chiffre__note">une année sur deux, l'hiver coule au moins <span data-valeur="mediane">2,95</span> fois plus fort que l'été</span>
         </li>
         <li class="chiffre">
-          <span class="chiffre__libelle">Marge d'incertitude à 95 %</span>
+          <span class="chiffre__libelle">Fourchette probable de ce rapport</span>
           <span class="chiffre__valeur"><span data-valeur="marge-bas">2,26</span> à <span data-valeur="marge-haut">3,40</span></span>
-          <span class="chiffre__note">le verdict dépend du seuil choisi</span>
+          <span class="chiffre__note">avec d'autres années tirées au hasard, le rapport resterait dans cette fourchette 95 fois sur 100</span>
         </li>
         <li class="chiffre">
-          <span class="chiffre__libelle">Années au-dessus du seuil de 2</span>
-          <span class="chiffre__valeur"><span data-valeur="annees-seuil-2">47</span> sur <span data-valeur="annees">63</span></span>
-          <span class="chiffre__note">pas de mesures de 1982 à 1993</span>
+          <span class="chiffre__libelle">Années au-dessus du seuil de <span data-valeur="seuil">2,0</span></span>
+          <span class="chiffre__valeur"><span data-valeur="annees-seuil">47</span> sur <span data-valeur="annees">63</span></span>
+          <span class="chiffre__note">ce chiffre suit le curseur du graphique (pas de mesures de 1982 à 1993)</span>
         </li>
       </ul>
     </section>
 
     <section class="graphique" aria-labelledby="titre-graphique">
       <h2 id="titre-graphique">Le débit d'hiver et d'été, année par année</h2>
-      <p class="graphique__aide">Chaque trait relie l'hiver et l'été d'une même année. Plus le trait est long, plus l'écart est grand. Survolez ou touchez une année pour voir ses valeurs.</p>
+      <p class="graphique__aide">Chaque trait relie l'hiver et l'été d'une même année. Plus le trait est long, plus l'écart est grand. Les années où l'hiver n'atteint pas le seuil sont estompées. Survolez ou touchez une année pour voir ses valeurs.</p>
 
       <ul class="legende" aria-label="Légende du graphique">
         <li><svg width="12" height="12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="5" class="forme-hiver"/></svg> Hiver (décembre à février)</li>
         <li><svg width="12" height="12" aria-hidden="true" focusable="false"><rect x="1.5" y="1.5" width="9" height="9" class="forme-ete"/></svg> Été (juin à août)</li>
         <li><svg width="20" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="20" y2="6" class="trait-atteint"/></svg> L'hiver atteint le seuil</li>
-        <li><svg width="20" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="20" y2="6" class="trait-non-atteint"/></svg> L'hiver reste sous le seuil</li>
+        <li class="legende__estompee"><svg width="20" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="20" y2="6" class="trait-non-atteint"/></svg> L'hiver reste sous le seuil (année estompée)</li>
       </ul>
 
       <figure class="graphique__figure">
@@ -121,8 +121,8 @@
         <ul class="puces">
           <li>Hiver : décembre de l'année précédente, janvier et février. Été : juin, juillet et août.</li>
           <li>Pour chaque année, nous divisons le débit moyen de l'hiver par celui de l'été.</li>
-          <li>Le seuil de 2 a été fixé le 7 décembre 2026, avant tout calcul. Il dépasse l'écart habituel entre deux hivers, qui est de <span data-valeur="ecart-hivers">1,51</span> fois en médiane.</li>
-          <li>Le verdict repose sur la médiane des <span data-valeur="annees">63</span> années et sur sa marge d'incertitude, calculée en tirant 10 000 fois les années au hasard.</li>
+          <li>Le seuil de 2 a été fixé le 7 décembre 2026, avant tout calcul. Il est plus grand que l'écart habituel entre deux hivers, qui n'est que de <span data-valeur="ecart-hivers">1,51</span> fois.</li>
+          <li>Le verdict repose sur le rapport médian des <span data-valeur="annees">63</span> années et sur sa fourchette probable : nous avons refait le calcul 10 000 fois en tirant les années au hasard.</li>
         </ul>
       </section>
       <section aria-labelledby="titre-limites">
