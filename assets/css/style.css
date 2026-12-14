@@ -704,3 +704,78 @@ thead th {
     text-align: right;
   }
 }
+
+/* Thèse 4 */
+
+.verdict--refutee {
+  background: #fcebeb;
+  color: #791f1f;
+}
+
+.forme-crue {
+  fill: var(--hiver);
+  stroke: var(--fond);
+  stroke-width: 1;
+}
+
+.graphique__zone .forme-crue {
+  cursor: pointer;
+}
+
+.ligne-seuil {
+  stroke: var(--texte-3);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.barre-annee {
+  fill: #c9c9c9;
+}
+
+.ligne-moyenne {
+  stroke: var(--ete);
+  stroke-width: 2.5;
+}
+
+.ligne-coupure {
+  stroke: var(--texte-4);
+  stroke-dasharray: 2 3;
+}
+
+.etiquette-seuil,
+.etiquette-moitie,
+.axe-titre {
+  fill: var(--texte-3);
+  font-size: 12px;
+  font-family: var(--police);
+}
+
+.etiquette-halo {
+  fill: var(--fond);
+  stroke: var(--fond);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--police);
+}
+
+.etiquette-moyenne {
+  fill: #b34a10;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--police);
+}
+
+.curseur__repere {
+  color: var(--texte-3);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.suite {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}

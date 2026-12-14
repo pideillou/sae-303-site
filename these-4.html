@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thèse 4 : les crues de la Vienne sont-elles de plus en plus fréquentes ? | Eau et climat à Limoges</title>
+  <meta name="description" content="Les crues de la Vienne au Palais-sur-Vienne de 1970 à 2025. Verdict : thèse réfutée, les crues ne sont pas plus fréquentes, plutôt l'inverse.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/vendor/d3.v7.9.0.min.js" defer></script>
+  <script src="assets/js/these4.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="marque" href="index.html">
+        <svg class="marque__logo" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M10 1C10 1 2 10.5 2 15.5a8 8 0 0 0 16 0C18 10.5 10 1 10 1Z"/></svg>
+        Eau et climat à Limoges
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="navigation">
+          <li><a href="index.html#theses">Les thèses</a></li>
+          <li><a href="index.html#methode">Méthode</a></li>
+          <li><a href="index.html#sources">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="conteneur contenu">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="ariane">
+        <li><a href="index.html">Accueil</a></li>
+        <li><span aria-current="page">Thèse 4</span></li>
+      </ol>
+    </nav>
+
+    <section class="introduction" aria-labelledby="titre-these">
+      <p class="statut"><span>Thèse 4</span> <span class="badge badge--refutee">Réfutée</span></p>
+      <h1 id="titre-these">« Les crues de la Vienne à Limoges sont de plus en plus fréquentes »</h1>
+      <p class="chapeau">Nous avons compté les crues de la Vienne au Palais-sur-Vienne, juste en amont de Limoges, de 1970 à 2025. Ici, une crue est un niveau que la rivière n'atteint que 1 % des jours, pas forcément un débordement.</p>
+    </section>
+
+    <section class="verdict verdict--refutee" aria-labelledby="titre-verdict">
+      <h2 id="titre-verdict">Verdict : thèse réfutée</h2>
+      <p>Les crues ne sont pas plus fréquentes, plutôt l'inverse. Au seuil de <span data-valeur="seuil-principal">1,86</span> m, la Vienne a connu <span data-valeur="moitie-1-principal">1,54</span> crue par an de 1970 à 1997, et <span data-valeur="moitie-2-principal">0,93</span> de 1998 à 2025. À ce seuil, la baisse est nette. Aux deux autres seuils que nous avons vérifiés, elle existe aussi, mais elle peut venir du hasard. Nous ne pouvons donc pas affirmer que les crues diminuent à coup sûr.</p>
+    </section>
+
+    <section aria-labelledby="titre-chiffres">
+      <h2 id="titre-chiffres" class="visuellement-cache">Chiffres clés pour le seuil choisi</h2>
+      <ul class="chiffres">
+        <li class="chiffre">
+          <span class="chiffre__libelle">Crues par an, 1970-1997</span>
+          <span class="chiffre__valeur" data-valeur="moitie-1">1,54</span>
+          <span class="chiffre__note"><span data-valeur="crues-1">43</span> crues en 28 ans, au seuil de <span data-valeur="seuil">1,86</span> m</span>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre__libelle">Crues par an, 1998-2025</span>
+          <span class="chiffre__valeur" data-valeur="moitie-2">0,93</span>
+          <span class="chiffre__note"><span data-valeur="crues-2">26</span> crues en 28 ans, au seuil de <span data-valeur="seuil">1,86</span> m</span>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre__libelle">Tendance sur 56 ans</span>
+          <span class="chiffre__valeur" data-valeur="tendance">Baisse</span>
+          <span class="chiffre__note" data-valeur="tendance-note">nette : le hasard l'explique mal (p = 0,029)</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="graphique" aria-labelledby="titre-graphique">
+      <h2 id="titre-graphique">Chaque crue à sa date, à la hauteur de son pic</h2>
+      <p class="graphique__aide">Un point par crue. En dessous, le nombre de crues de chaque année, avec la moyenne de chaque moitié. Survolez ou touchez un point pour voir sa date, sa hauteur et sa durée.</p>
+
+      <ul class="legende" aria-label="Légende du graphique">
+        <li><svg width="12" height="12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="5" class="forme-crue"/></svg> Crue (point le plus haut)</li>
+        <li><svg width="22" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="ligne-seuil"/></svg> Seuil de crue</li>
+        <li><svg width="12" height="12" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" class="barre-annee"/></svg> Crues dans l'année</li>
+        <li><svg width="22" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="ligne-moyenne"/></svg> Moyenne par an sur la moitié</li>
+      </ul>
+
+      <figure class="graphique__figure">
+        <div id="graphique" class="graphique__zone">
+          <p class="graphique__attente">Chargement du graphique…</p>
+        </div>
+        <p id="infobulle" class="infobulle" aria-live="polite"></p>
+        <figcaption class="source">Source : Hub'Eau, données du Service central Vigicrues, hauteur maximale journalière, station L040061001 (Palais-sur-Vienne), 1970-2025, téléchargées le 8 décembre 2026. Hauteur lue sur l'échelle de la station, en mètres. Les données de 2021 à 2025 sont encore pré-validées.</figcaption>
+      </figure>
+
+      <div class="curseur">
+        <p class="curseur__libelle"><label for="seuil">Seuil de crue :</label> <output id="seuil-valeur" for="seuil">1,86 m</output> <span id="seuil-repere" class="curseur__repere">seuil du verdict (1 % des jours)</span></p>
+        <input type="range" id="seuil" name="seuil" min="0" max="15" step="1" value="7" aria-describedby="seuil-resultat">
+        <div class="curseur__bornes" aria-hidden="true"><span data-valeur="seuil-min">1,60 m</span><span data-valeur="seuil-max">2,20 m</span></div>
+        <p id="seuil-resultat" class="curseur__resultat" aria-live="polite"><span data-valeur="crues-total">69</span> crues en 56 ans à ce seuil.</p>
+      </div>
+
+      <details class="tableau">
+        <summary>Afficher le tableau des crues</summary>
+        <div class="tableau__defilement">
+          <table>
+            <caption>Crues au seuil de <span data-valeur="seuil">1,86</span> m : date du pic, hauteur atteinte et durée de l'épisode</caption>
+            <thead>
+              <tr><th scope="col">Pic</th><th scope="col">Hauteur (m)</th><th scope="col">Début</th><th scope="col">Fin</th><th scope="col">Durée (jours)</th></tr>
+            </thead>
+            <tbody id="tableau-corps">
+              <tr><td colspan="5">Le tableau se remplit au chargement des données.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <div class="colonnes">
+      <section aria-labelledby="titre-methode">
+        <h2 id="titre-methode">Notre méthode</h2>
+        <ul class="puces">
+          <li>Un jour de crue est un jour où la hauteur atteint <span data-valeur="seuil-principal">1,86</span> m : seuls 1 % des jours mesurés depuis 1970 vont aussi haut, environ 4 jours par an.</li>
+          <li>Ce seuil vient de la rivière elle-même, pas d'un chiffre rond : la hauteur est lue sur une échelle fixée sur la berge, ce n'est pas une profondeur.</li>
+          <li>Des jours de crue séparés de moins de 7 jours forment une seule crue.</li>
+          <li>Le test de Mann-Kendall regarde si les années récentes ont plus souvent plus de crues que les anciennes. Nous l'avons fait à 1,86 m, puis vérifié à <span data-valeur="seuil-p98">1,67</span> m et à <span data-valeur="seuil-p995">2,08</span> m.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="titre-limites">
+        <h2 id="titre-limites">Les limites</h2>
+        <ul class="puces">
+          <li>Les crues sont rares : quelques épisodes de plus ou de moins peuvent changer le résultat.</li>
+          <li>Les années 1980 ont été riches en crues, ce qui fait paraître les décennies suivantes plus calmes. Les crues de 1944 et 1960 sont avant le début de la série.</li>
+          <li>Les barrages stockent de l'eau en hiver et peuvent écrêter les crues. Leur gestion a pu changer depuis 1970, ce que nos données ne mesurent pas.</li>
+          <li>Les données de 2021 à 2025 peuvent encore être corrigées par Vigicrues.</li>
+        </ul>
+      </section>
+    </div>
+
+    <nav class="suite" aria-label="Autres thèses">
+      <a href="these-3.html">← Thèse 3</a>
+      <a href="index.html#theses">Toutes les thèses</a>
+    </nav>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied__interieur">
+      <div>
+        <p class="pied__auteurs">Justine Segrestan et Paul Pideill</p>
+        <p>BUT MMI, IUT du Limousin. SAÉ 3.03, décembre 2026.</p>
+      </div>
+      <div class="pied__liens">
+        <p>Données : Hub'Eau, Météo-France, Geod'air</p>
+        <p>Code, journaux et IAgraphie dans le dépôt du projet</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
