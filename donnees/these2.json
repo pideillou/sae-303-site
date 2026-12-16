@@ -1,0 +1,1481 @@
+{
+ "resume": {
+  "periode": "2019-02-01-2025-12-31",
+  "station_air": "FR35027 Limoges-Berland",
+  "station_temperature": "87085006 Limoges-Bellegarde",
+  "tranche_c": 2.0,
+  "minimum_jours_par_tranche": 20,
+  "seuil_lien": 0.3,
+  "polluants": {
+   "O3": {
+    "ecarts": {
+     "jours": 2495,
+     "spearman": 0.547
+    },
+    "classe": "monte",
+    "ecarts_sans_2020": {
+     "jours": 2138,
+     "spearman": 0.545
+    },
+    "classe_sans_2020": "monte",
+    "brut_annee": {
+     "jours": 2495,
+     "spearman": 0.576
+    },
+    "brut_par_saison": {
+     "hiver": {
+      "jours": 598,
+      "spearman": 0.325
+     },
+     "printemps": {
+      "jours": 632,
+      "spearman": 0.532
+     },
+     "été": {
+      "jours": 628,
+      "spearman": 0.691
+     },
+     "automne": {
+      "jours": 637,
+      "spearman": 0.634
+     }
+    },
+    "tranches": {
+     "annee": [
+      {
+       "de_c": 0.0,
+       "a_c": 2.0,
+       "jours": 21,
+       "mediane_ug_m3": 49.8,
+       "q1_ug_m3": 38.3,
+       "q3_ug_m3": 55.5
+      },
+      {
+       "de_c": 2.0,
+       "a_c": 4.0,
+       "jours": 42,
+       "mediane_ug_m3": 60.9,
+       "q1_ug_m3": 54.1,
+       "q3_ug_m3": 67.0
+      },
+      {
+       "de_c": 4.0,
+       "a_c": 6.0,
+       "jours": 72,
+       "mediane_ug_m3": 58.9,
+       "q1_ug_m3": 49.4,
+       "q3_ug_m3": 70.0
+      },
+      {
+       "de_c": 6.0,
+       "a_c": 8.0,
+       "jours": 135,
+       "mediane_ug_m3": 64.3,
+       "q1_ug_m3": 54.0,
+       "q3_ug_m3": 73.5
+      },
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 207,
+       "mediane_ug_m3": 69.9,
+       "q1_ug_m3": 57.8,
+       "q3_ug_m3": 79.1
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 251,
+       "mediane_ug_m3": 71.1,
+       "q1_ug_m3": 61.2,
+       "q3_ug_m3": 80.9
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 220,
+       "mediane_ug_m3": 71.2,
+       "q1_ug_m3": 62.8,
+       "q3_ug_m3": 83.2
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 237,
+       "mediane_ug_m3": 78.1,
+       "q1_ug_m3": 66.7,
+       "q3_ug_m3": 88.6
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 220,
+       "mediane_ug_m3": 77.8,
+       "q1_ug_m3": 67.3,
+       "q3_ug_m3": 89.6
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 223,
+       "mediane_ug_m3": 76.6,
+       "q1_ug_m3": 66.6,
+       "q3_ug_m3": 87.6
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 195,
+       "mediane_ug_m3": 79.9,
+       "q1_ug_m3": 70.8,
+       "q3_ug_m3": 94.5
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 169,
+       "mediane_ug_m3": 81.7,
+       "q1_ug_m3": 72.9,
+       "q3_ug_m3": 95.2
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 162,
+       "mediane_ug_m3": 89.3,
+       "q1_ug_m3": 78.0,
+       "q3_ug_m3": 102.5
+      },
+      {
+       "de_c": 26.0,
+       "a_c": 28.0,
+       "jours": 120,
+       "mediane_ug_m3": 95.6,
+       "q1_ug_m3": 83.0,
+       "q3_ug_m3": 107.3
+      },
+      {
+       "de_c": 28.0,
+       "a_c": 30.0,
+       "jours": 91,
+       "mediane_ug_m3": 101.5,
+       "q1_ug_m3": 92.0,
+       "q3_ug_m3": 111.2
+      },
+      {
+       "de_c": 30.0,
+       "a_c": 32.0,
+       "jours": 64,
+       "mediane_ug_m3": 113.4,
+       "q1_ug_m3": 96.0,
+       "q3_ug_m3": 120.2
+      },
+      {
+       "de_c": 32.0,
+       "a_c": 34.0,
+       "jours": 31,
+       "mediane_ug_m3": 118.0,
+       "q1_ug_m3": 108.8,
+       "q3_ug_m3": 129.7
+      },
+      {
+       "de_c": 34.0,
+       "a_c": 36.0,
+       "jours": 20,
+       "mediane_ug_m3": 117.1,
+       "q1_ug_m3": 98.6,
+       "q3_ug_m3": 140.7
+      }
+     ],
+     "hiver": [
+      {
+       "de_c": 0.0,
+       "a_c": 2.0,
+       "jours": 20,
+       "mediane_ug_m3": 48.2,
+       "q1_ug_m3": 38.2,
+       "q3_ug_m3": 54.7
+      },
+      {
+       "de_c": 2.0,
+       "a_c": 4.0,
+       "jours": 32,
+       "mediane_ug_m3": 58.9,
+       "q1_ug_m3": 52.3,
+       "q3_ug_m3": 66.6
+      },
+      {
+       "de_c": 4.0,
+       "a_c": 6.0,
+       "jours": 55,
+       "mediane_ug_m3": 58.1,
+       "q1_ug_m3": 48.8,
+       "q3_ug_m3": 69.1
+      },
+      {
+       "de_c": 6.0,
+       "a_c": 8.0,
+       "jours": 92,
+       "mediane_ug_m3": 63.4,
+       "q1_ug_m3": 53.0,
+       "q3_ug_m3": 71.4
+      },
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 121,
+       "mediane_ug_m3": 67.4,
+       "q1_ug_m3": 57.0,
+       "q3_ug_m3": 76.1
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 122,
+       "mediane_ug_m3": 67.1,
+       "q1_ug_m3": 56.9,
+       "q3_ug_m3": 73.5
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 81,
+       "mediane_ug_m3": 66.9,
+       "q1_ug_m3": 58.2,
+       "q3_ug_m3": 71.9
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 43,
+       "mediane_ug_m3": 77.1,
+       "q1_ug_m3": 66.1,
+       "q3_ug_m3": 83.5
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 21,
+       "mediane_ug_m3": 76.6,
+       "q1_ug_m3": 72.5,
+       "q3_ug_m3": 85.0
+      }
+     ],
+     "printemps": [
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 48,
+       "mediane_ug_m3": 83.7,
+       "q1_ug_m3": 78.0,
+       "q3_ug_m3": 91.6
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 72,
+       "mediane_ug_m3": 86.5,
+       "q1_ug_m3": 79.6,
+       "q3_ug_m3": 90.2
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 74,
+       "mediane_ug_m3": 87.1,
+       "q1_ug_m3": 81.6,
+       "q3_ug_m3": 95.6
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 105,
+       "mediane_ug_m3": 88.9,
+       "q1_ug_m3": 81.1,
+       "q3_ug_m3": 94.3
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 90,
+       "mediane_ug_m3": 93.7,
+       "q1_ug_m3": 81.1,
+       "q3_ug_m3": 99.2
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 67,
+       "mediane_ug_m3": 98.0,
+       "q1_ug_m3": 86.7,
+       "q3_ug_m3": 106.0
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 61,
+       "mediane_ug_m3": 101.1,
+       "q1_ug_m3": 92.4,
+       "q3_ug_m3": 109.5
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 34,
+       "mediane_ug_m3": 107.9,
+       "q1_ug_m3": 95.2,
+       "q3_ug_m3": 112.7
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 33,
+       "mediane_ug_m3": 107.5,
+       "q1_ug_m3": 94.8,
+       "q3_ug_m3": 112.1
+      }
+     ],
+     "été": [
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 25,
+       "mediane_ug_m3": 72.9,
+       "q1_ug_m3": 65.0,
+       "q3_ug_m3": 76.2
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 59,
+       "mediane_ug_m3": 72.9,
+       "q1_ug_m3": 63.0,
+       "q3_ug_m3": 77.5
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 80,
+       "mediane_ug_m3": 73.6,
+       "q1_ug_m3": 65.7,
+       "q3_ug_m3": 81.5
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 95,
+       "mediane_ug_m3": 78.4,
+       "q1_ug_m3": 71.0,
+       "q3_ug_m3": 86.0
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 101,
+       "mediane_ug_m3": 87.2,
+       "q1_ug_m3": 74.8,
+       "q3_ug_m3": 98.0
+      },
+      {
+       "de_c": 26.0,
+       "a_c": 28.0,
+       "jours": 82,
+       "mediane_ug_m3": 95.4,
+       "q1_ug_m3": 81.8,
+       "q3_ug_m3": 104.9
+      },
+      {
+       "de_c": 28.0,
+       "a_c": 30.0,
+       "jours": 71,
+       "mediane_ug_m3": 100.2,
+       "q1_ug_m3": 91.4,
+       "q3_ug_m3": 112.1
+      },
+      {
+       "de_c": 30.0,
+       "a_c": 32.0,
+       "jours": 46,
+       "mediane_ug_m3": 113.4,
+       "q1_ug_m3": 95.7,
+       "q3_ug_m3": 120.4
+      },
+      {
+       "de_c": 32.0,
+       "a_c": 34.0,
+       "jours": 29,
+       "mediane_ug_m3": 118.0,
+       "q1_ug_m3": 109.1,
+       "q3_ug_m3": 129.5
+      }
+     ],
+     "automne": [
+      {
+       "de_c": 6.0,
+       "a_c": 8.0,
+       "jours": 25,
+       "mediane_ug_m3": 59.6,
+       "q1_ug_m3": 43.1,
+       "q3_ug_m3": 64.3
+      },
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 38,
+       "mediane_ug_m3": 57.6,
+       "q1_ug_m3": 50.7,
+       "q3_ug_m3": 66.4
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 56,
+       "mediane_ug_m3": 65.4,
+       "q1_ug_m3": 59.1,
+       "q3_ug_m3": 72.0
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 64,
+       "mediane_ug_m3": 65.0,
+       "q1_ug_m3": 61.2,
+       "q3_ug_m3": 71.3
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 81,
+       "mediane_ug_m3": 66.1,
+       "q1_ug_m3": 61.9,
+       "q3_ug_m3": 71.1
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 84,
+       "mediane_ug_m3": 68.7,
+       "q1_ug_m3": 61.4,
+       "q3_ug_m3": 76.8
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 91,
+       "mediane_ug_m3": 71.3,
+       "q1_ug_m3": 65.2,
+       "q3_ug_m3": 79.1
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 53,
+       "mediane_ug_m3": 74.1,
+       "q1_ug_m3": 69.1,
+       "q3_ug_m3": 80.4
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 39,
+       "mediane_ug_m3": 81.2,
+       "q1_ug_m3": 70.0,
+       "q3_ug_m3": 89.6
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 28,
+       "mediane_ug_m3": 87.0,
+       "q1_ug_m3": 78.0,
+       "q3_ug_m3": 92.3
+      },
+      {
+       "de_c": 26.0,
+       "a_c": 28.0,
+       "jours": 26,
+       "mediane_ug_m3": 94.5,
+       "q1_ug_m3": 87.1,
+       "q3_ug_m3": 99.7
+      }
+     ]
+    }
+   },
+   "NO2": {
+    "ecarts": {
+     "jours": 2506,
+     "spearman": 0.201
+    },
+    "classe": "pas de lien net",
+    "ecarts_sans_2020": {
+     "jours": 2145,
+     "spearman": 0.203
+    },
+    "classe_sans_2020": "pas de lien net",
+    "brut_annee": {
+     "jours": 2506,
+     "spearman": -0.321
+    },
+    "brut_par_saison": {
+     "hiver": {
+      "jours": 598,
+      "spearman": 0.237
+     },
+     "printemps": {
+      "jours": 638,
+      "spearman": -0.148
+     },
+     "été": {
+      "jours": 635,
+      "spearman": 0.379
+     },
+     "automne": {
+      "jours": 635,
+      "spearman": -0.064
+     }
+    },
+    "tranches": {
+     "annee": [
+      {
+       "de_c": 0.0,
+       "a_c": 2.0,
+       "jours": 20,
+       "mediane_ug_m3": 13.5,
+       "q1_ug_m3": 10.8,
+       "q3_ug_m3": 21.0
+      },
+      {
+       "de_c": 2.0,
+       "a_c": 4.0,
+       "jours": 42,
+       "mediane_ug_m3": 13.0,
+       "q1_ug_m3": 9.8,
+       "q3_ug_m3": 19.0
+      },
+      {
+       "de_c": 4.0,
+       "a_c": 6.0,
+       "jours": 72,
+       "mediane_ug_m3": 15.0,
+       "q1_ug_m3": 10.8,
+       "q3_ug_m3": 19.2
+      },
+      {
+       "de_c": 6.0,
+       "a_c": 8.0,
+       "jours": 134,
+       "mediane_ug_m3": 16.5,
+       "q1_ug_m3": 12.0,
+       "q3_ug_m3": 23.0
+      },
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 206,
+       "mediane_ug_m3": 15.0,
+       "q1_ug_m3": 11.0,
+       "q3_ug_m3": 21.0
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 251,
+       "mediane_ug_m3": 14.0,
+       "q1_ug_m3": 11.0,
+       "q3_ug_m3": 20.5
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 222,
+       "mediane_ug_m3": 13.0,
+       "q1_ug_m3": 8.9,
+       "q3_ug_m3": 19.0
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 239,
+       "mediane_ug_m3": 12.0,
+       "q1_ug_m3": 7.8,
+       "q3_ug_m3": 19.0
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 219,
+       "mediane_ug_m3": 10.0,
+       "q1_ug_m3": 6.6,
+       "q3_ug_m3": 15.5
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 225,
+       "mediane_ug_m3": 9.2,
+       "q1_ug_m3": 6.2,
+       "q3_ug_m3": 14.0
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 200,
+       "mediane_ug_m3": 8.9,
+       "q1_ug_m3": 6.5,
+       "q3_ug_m3": 12.0
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 170,
+       "mediane_ug_m3": 8.6,
+       "q1_ug_m3": 5.9,
+       "q3_ug_m3": 12.0
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 167,
+       "mediane_ug_m3": 8.2,
+       "q1_ug_m3": 6.2,
+       "q3_ug_m3": 11.0
+      },
+      {
+       "de_c": 26.0,
+       "a_c": 28.0,
+       "jours": 123,
+       "mediane_ug_m3": 9.5,
+       "q1_ug_m3": 6.9,
+       "q3_ug_m3": 12.0
+      },
+      {
+       "de_c": 28.0,
+       "a_c": 30.0,
+       "jours": 91,
+       "mediane_ug_m3": 10.0,
+       "q1_ug_m3": 8.1,
+       "q3_ug_m3": 13.0
+      },
+      {
+       "de_c": 30.0,
+       "a_c": 32.0,
+       "jours": 61,
+       "mediane_ug_m3": 11.0,
+       "q1_ug_m3": 7.6,
+       "q3_ug_m3": 16.0
+      },
+      {
+       "de_c": 32.0,
+       "a_c": 34.0,
+       "jours": 28,
+       "mediane_ug_m3": 13.0,
+       "q1_ug_m3": 9.9,
+       "q3_ug_m3": 16.0
+      },
+      {
+       "de_c": 34.0,
+       "a_c": 36.0,
+       "jours": 21,
+       "mediane_ug_m3": 12.0,
+       "q1_ug_m3": 9.9,
+       "q3_ug_m3": 16.0
+      }
+     ],
+     "hiver": [
+      {
+       "de_c": 2.0,
+       "a_c": 4.0,
+       "jours": 34,
+       "mediane_ug_m3": 12.5,
+       "q1_ug_m3": 8.2,
+       "q3_ug_m3": 18.5
+      },
+      {
+       "de_c": 4.0,
+       "a_c": 6.0,
+       "jours": 55,
+       "mediane_ug_m3": 15.0,
+       "q1_ug_m3": 11.0,
+       "q3_ug_m3": 19.5
+      },
+      {
+       "de_c": 6.0,
+       "a_c": 8.0,
+       "jours": 93,
+       "mediane_ug_m3": 17.0,
+       "q1_ug_m3": 12.0,
+       "q3_ug_m3": 25.0
+      },
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 120,
+       "mediane_ug_m3": 16.0,
+       "q1_ug_m3": 12.0,
+       "q3_ug_m3": 22.0
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 122,
+       "mediane_ug_m3": 17.0,
+       "q1_ug_m3": 13.2,
+       "q3_ug_m3": 24.5
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 81,
+       "mediane_ug_m3": 19.0,
+       "q1_ug_m3": 13.0,
+       "q3_ug_m3": 30.0
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 42,
+       "mediane_ug_m3": 21.0,
+       "q1_ug_m3": 14.2,
+       "q3_ug_m3": 31.0
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 21,
+       "mediane_ug_m3": 26.0,
+       "q1_ug_m3": 11.0,
+       "q3_ug_m3": 32.0
+      }
+     ],
+     "printemps": [
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 48,
+       "mediane_ug_m3": 12.0,
+       "q1_ug_m3": 8.0,
+       "q3_ug_m3": 14.2
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 72,
+       "mediane_ug_m3": 11.5,
+       "q1_ug_m3": 8.0,
+       "q3_ug_m3": 14.0
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 77,
+       "mediane_ug_m3": 10.0,
+       "q1_ug_m3": 7.0,
+       "q3_ug_m3": 13.0
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 108,
+       "mediane_ug_m3": 10.5,
+       "q1_ug_m3": 6.5,
+       "q3_ug_m3": 15.0
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 90,
+       "mediane_ug_m3": 8.3,
+       "q1_ug_m3": 5.9,
+       "q3_ug_m3": 13.0
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 68,
+       "mediane_ug_m3": 9.7,
+       "q1_ug_m3": 6.5,
+       "q3_ug_m3": 14.2
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 64,
+       "mediane_ug_m3": 9.4,
+       "q1_ug_m3": 4.8,
+       "q3_ug_m3": 14.0
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 34,
+       "mediane_ug_m3": 9.1,
+       "q1_ug_m3": 4.8,
+       "q3_ug_m3": 14.8
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 33,
+       "mediane_ug_m3": 8.0,
+       "q1_ug_m3": 5.2,
+       "q3_ug_m3": 11.0
+      }
+     ],
+     "été": [
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 25,
+       "mediane_ug_m3": 7.0,
+       "q1_ug_m3": 5.2,
+       "q3_ug_m3": 8.8
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 60,
+       "mediane_ug_m3": 6.3,
+       "q1_ug_m3": 5.0,
+       "q3_ug_m3": 8.8
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 82,
+       "mediane_ug_m3": 7.1,
+       "q1_ug_m3": 5.7,
+       "q3_ug_m3": 9.0
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 96,
+       "mediane_ug_m3": 7.7,
+       "q1_ug_m3": 5.5,
+       "q3_ug_m3": 9.7
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 106,
+       "mediane_ug_m3": 8.0,
+       "q1_ug_m3": 6.1,
+       "q3_ug_m3": 10.0
+      },
+      {
+       "de_c": 26.0,
+       "a_c": 28.0,
+       "jours": 85,
+       "mediane_ug_m3": 9.1,
+       "q1_ug_m3": 6.9,
+       "q3_ug_m3": 11.0
+      },
+      {
+       "de_c": 28.0,
+       "a_c": 30.0,
+       "jours": 71,
+       "mediane_ug_m3": 9.6,
+       "q1_ug_m3": 8.0,
+       "q3_ug_m3": 11.0
+      },
+      {
+       "de_c": 30.0,
+       "a_c": 32.0,
+       "jours": 43,
+       "mediane_ug_m3": 9.2,
+       "q1_ug_m3": 7.0,
+       "q3_ug_m3": 14.0
+      },
+      {
+       "de_c": 32.0,
+       "a_c": 34.0,
+       "jours": 26,
+       "mediane_ug_m3": 12.5,
+       "q1_ug_m3": 9.9,
+       "q3_ug_m3": 15.0
+      }
+     ],
+     "automne": [
+      {
+       "de_c": 6.0,
+       "a_c": 8.0,
+       "jours": 25,
+       "mediane_ug_m3": 16.0,
+       "q1_ug_m3": 13.0,
+       "q3_ug_m3": 20.0
+      },
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 38,
+       "mediane_ug_m3": 14.5,
+       "q1_ug_m3": 11.0,
+       "q3_ug_m3": 18.8
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 56,
+       "mediane_ug_m3": 13.0,
+       "q1_ug_m3": 10.0,
+       "q3_ug_m3": 19.2
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 63,
+       "mediane_ug_m3": 12.0,
+       "q1_ug_m3": 8.7,
+       "q3_ug_m3": 16.5
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 81,
+       "mediane_ug_m3": 13.0,
+       "q1_ug_m3": 8.8,
+       "q3_ug_m3": 18.0
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 83,
+       "mediane_ug_m3": 13.0,
+       "q1_ug_m3": 8.6,
+       "q3_ug_m3": 16.5
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 91,
+       "mediane_ug_m3": 11.0,
+       "q1_ug_m3": 7.9,
+       "q3_ug_m3": 15.5
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 53,
+       "mediane_ug_m3": 12.0,
+       "q1_ug_m3": 9.6,
+       "q3_ug_m3": 15.0
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 39,
+       "mediane_ug_m3": 13.0,
+       "q1_ug_m3": 8.9,
+       "q3_ug_m3": 15.5
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 28,
+       "mediane_ug_m3": 12.0,
+       "q1_ug_m3": 8.9,
+       "q3_ug_m3": 16.2
+      },
+      {
+       "de_c": 26.0,
+       "a_c": 28.0,
+       "jours": 26,
+       "mediane_ug_m3": 11.0,
+       "q1_ug_m3": 9.0,
+       "q3_ug_m3": 23.0
+      }
+     ]
+    }
+   },
+   "PM2.5": {
+    "ecarts": {
+     "jours": 2455,
+     "spearman": 0.184
+    },
+    "classe": "pas de lien net",
+    "ecarts_sans_2020": {
+     "jours": 2089,
+     "spearman": 0.146
+    },
+    "classe_sans_2020": "pas de lien net",
+    "brut_annee": {
+     "jours": 2455,
+     "spearman": -0.193
+    },
+    "brut_par_saison": {
+     "hiver": {
+      "jours": 574,
+      "spearman": 0.016
+     },
+     "printemps": {
+      "jours": 627,
+      "spearman": -0.07
+     },
+     "été": {
+      "jours": 636,
+      "spearman": 0.443
+     },
+     "automne": {
+      "jours": 618,
+      "spearman": -0.078
+     }
+    },
+    "tranches": {
+     "annee": [
+      {
+       "de_c": 0.0,
+       "a_c": 2.0,
+       "jours": 21,
+       "mediane_ug_m3": 13.0,
+       "q1_ug_m3": 9.9,
+       "q3_ug_m3": 20.0
+      },
+      {
+       "de_c": 2.0,
+       "a_c": 4.0,
+       "jours": 39,
+       "mediane_ug_m3": 9.1,
+       "q1_ug_m3": 6.1,
+       "q3_ug_m3": 12.5
+      },
+      {
+       "de_c": 4.0,
+       "a_c": 6.0,
+       "jours": 71,
+       "mediane_ug_m3": 8.3,
+       "q1_ug_m3": 5.7,
+       "q3_ug_m3": 15.0
+      },
+      {
+       "de_c": 6.0,
+       "a_c": 8.0,
+       "jours": 131,
+       "mediane_ug_m3": 8.1,
+       "q1_ug_m3": 5.8,
+       "q3_ug_m3": 13.0
+      },
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 200,
+       "mediane_ug_m3": 7.0,
+       "q1_ug_m3": 4.9,
+       "q3_ug_m3": 11.0
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 245,
+       "mediane_ug_m3": 6.9,
+       "q1_ug_m3": 4.2,
+       "q3_ug_m3": 10.0
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 220,
+       "mediane_ug_m3": 6.5,
+       "q1_ug_m3": 4.2,
+       "q3_ug_m3": 11.0
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 233,
+       "mediane_ug_m3": 6.0,
+       "q1_ug_m3": 4.0,
+       "q3_ug_m3": 9.9
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 214,
+       "mediane_ug_m3": 6.0,
+       "q1_ug_m3": 4.0,
+       "q3_ug_m3": 8.4
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 215,
+       "mediane_ug_m3": 5.1,
+       "q1_ug_m3": 3.8,
+       "q3_ug_m3": 7.6
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 196,
+       "mediane_ug_m3": 4.8,
+       "q1_ug_m3": 3.9,
+       "q3_ug_m3": 7.4
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 166,
+       "mediane_ug_m3": 4.8,
+       "q1_ug_m3": 3.7,
+       "q3_ug_m3": 7.0
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 165,
+       "mediane_ug_m3": 5.1,
+       "q1_ug_m3": 4.1,
+       "q3_ug_m3": 6.9
+      },
+      {
+       "de_c": 26.0,
+       "a_c": 28.0,
+       "jours": 120,
+       "mediane_ug_m3": 5.5,
+       "q1_ug_m3": 4.3,
+       "q3_ug_m3": 7.6
+      },
+      {
+       "de_c": 28.0,
+       "a_c": 30.0,
+       "jours": 91,
+       "mediane_ug_m3": 6.8,
+       "q1_ug_m3": 4.7,
+       "q3_ug_m3": 9.1
+      },
+      {
+       "de_c": 30.0,
+       "a_c": 32.0,
+       "jours": 63,
+       "mediane_ug_m3": 6.2,
+       "q1_ug_m3": 4.5,
+       "q3_ug_m3": 8.8
+      },
+      {
+       "de_c": 32.0,
+       "a_c": 34.0,
+       "jours": 30,
+       "mediane_ug_m3": 7.8,
+       "q1_ug_m3": 5.4,
+       "q3_ug_m3": 11.0
+      }
+     ],
+     "hiver": [
+      {
+       "de_c": 0.0,
+       "a_c": 2.0,
+       "jours": 20,
+       "mediane_ug_m3": 13.5,
+       "q1_ug_m3": 10.0,
+       "q3_ug_m3": 20.0
+      },
+      {
+       "de_c": 2.0,
+       "a_c": 4.0,
+       "jours": 29,
+       "mediane_ug_m3": 8.9,
+       "q1_ug_m3": 6.3,
+       "q3_ug_m3": 12.0
+      },
+      {
+       "de_c": 4.0,
+       "a_c": 6.0,
+       "jours": 55,
+       "mediane_ug_m3": 7.7,
+       "q1_ug_m3": 5.5,
+       "q3_ug_m3": 14.5
+      },
+      {
+       "de_c": 6.0,
+       "a_c": 8.0,
+       "jours": 89,
+       "mediane_ug_m3": 8.1,
+       "q1_ug_m3": 5.9,
+       "q3_ug_m3": 14.0
+      },
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 113,
+       "mediane_ug_m3": 7.5,
+       "q1_ug_m3": 5.2,
+       "q3_ug_m3": 12.0
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 116,
+       "mediane_ug_m3": 7.9,
+       "q1_ug_m3": 5.5,
+       "q3_ug_m3": 11.0
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 79,
+       "mediane_ug_m3": 8.9,
+       "q1_ug_m3": 5.3,
+       "q3_ug_m3": 15.0
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 42,
+       "mediane_ug_m3": 11.0,
+       "q1_ug_m3": 6.5,
+       "q3_ug_m3": 13.0
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 20,
+       "mediane_ug_m3": 12.0,
+       "q1_ug_m3": 7.8,
+       "q3_ug_m3": 17.0
+      }
+     ],
+     "printemps": [
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 49,
+       "mediane_ug_m3": 6.6,
+       "q1_ug_m3": 3.9,
+       "q3_ug_m3": 9.2
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 72,
+       "mediane_ug_m3": 6.2,
+       "q1_ug_m3": 3.9,
+       "q3_ug_m3": 9.5
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 77,
+       "mediane_ug_m3": 6.2,
+       "q1_ug_m3": 4.0,
+       "q3_ug_m3": 10.0
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 108,
+       "mediane_ug_m3": 5.2,
+       "q1_ug_m3": 3.8,
+       "q3_ug_m3": 7.7
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 89,
+       "mediane_ug_m3": 6.0,
+       "q1_ug_m3": 4.4,
+       "q3_ug_m3": 8.0
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 60,
+       "mediane_ug_m3": 6.2,
+       "q1_ug_m3": 4.3,
+       "q3_ug_m3": 8.9
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 62,
+       "mediane_ug_m3": 5.7,
+       "q1_ug_m3": 4.1,
+       "q3_ug_m3": 8.2
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 31,
+       "mediane_ug_m3": 6.3,
+       "q1_ug_m3": 4.2,
+       "q3_ug_m3": 8.2
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 32,
+       "mediane_ug_m3": 5.0,
+       "q1_ug_m3": 4.0,
+       "q3_ug_m3": 7.5
+      }
+     ],
+     "été": [
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 25,
+       "mediane_ug_m3": 3.9,
+       "q1_ug_m3": 3.2,
+       "q3_ug_m3": 4.8
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 59,
+       "mediane_ug_m3": 4.1,
+       "q1_ug_m3": 3.3,
+       "q3_ug_m3": 5.2
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 83,
+       "mediane_ug_m3": 4.3,
+       "q1_ug_m3": 3.5,
+       "q3_ug_m3": 4.9
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 95,
+       "mediane_ug_m3": 4.6,
+       "q1_ug_m3": 3.6,
+       "q3_ug_m3": 6.0
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 106,
+       "mediane_ug_m3": 5.1,
+       "q1_ug_m3": 4.1,
+       "q3_ug_m3": 6.9
+      },
+      {
+       "de_c": 26.0,
+       "a_c": 28.0,
+       "jours": 84,
+       "mediane_ug_m3": 5.4,
+       "q1_ug_m3": 4.3,
+       "q3_ug_m3": 7.6
+      },
+      {
+       "de_c": 28.0,
+       "a_c": 30.0,
+       "jours": 71,
+       "mediane_ug_m3": 6.6,
+       "q1_ug_m3": 4.5,
+       "q3_ug_m3": 9.1
+      },
+      {
+       "de_c": 30.0,
+       "a_c": 32.0,
+       "jours": 45,
+       "mediane_ug_m3": 6.3,
+       "q1_ug_m3": 4.4,
+       "q3_ug_m3": 9.0
+      },
+      {
+       "de_c": 32.0,
+       "a_c": 34.0,
+       "jours": 28,
+       "mediane_ug_m3": 7.8,
+       "q1_ug_m3": 5.2,
+       "q3_ug_m3": 11.2
+      }
+     ],
+     "automne": [
+      {
+       "de_c": 6.0,
+       "a_c": 8.0,
+       "jours": 24,
+       "mediane_ug_m3": 8.3,
+       "q1_ug_m3": 5.8,
+       "q3_ug_m3": 10.2
+      },
+      {
+       "de_c": 8.0,
+       "a_c": 10.0,
+       "jours": 38,
+       "mediane_ug_m3": 7.7,
+       "q1_ug_m3": 4.6,
+       "q3_ug_m3": 10.8
+      },
+      {
+       "de_c": 10.0,
+       "a_c": 12.0,
+       "jours": 56,
+       "mediane_ug_m3": 6.0,
+       "q1_ug_m3": 3.4,
+       "q3_ug_m3": 9.2
+      },
+      {
+       "de_c": 12.0,
+       "a_c": 14.0,
+       "jours": 63,
+       "mediane_ug_m3": 5.1,
+       "q1_ug_m3": 4.0,
+       "q3_ug_m3": 8.1
+      },
+      {
+       "de_c": 14.0,
+       "a_c": 16.0,
+       "jours": 75,
+       "mediane_ug_m3": 6.1,
+       "q1_ug_m3": 4.0,
+       "q3_ug_m3": 9.1
+      },
+      {
+       "de_c": 16.0,
+       "a_c": 18.0,
+       "jours": 80,
+       "mediane_ug_m3": 6.0,
+       "q1_ug_m3": 4.1,
+       "q3_ug_m3": 8.2
+      },
+      {
+       "de_c": 18.0,
+       "a_c": 20.0,
+       "jours": 90,
+       "mediane_ug_m3": 5.6,
+       "q1_ug_m3": 3.9,
+       "q3_ug_m3": 7.6
+      },
+      {
+       "de_c": 20.0,
+       "a_c": 22.0,
+       "jours": 50,
+       "mediane_ug_m3": 6.3,
+       "q1_ug_m3": 4.2,
+       "q3_ug_m3": 9.2
+      },
+      {
+       "de_c": 22.0,
+       "a_c": 24.0,
+       "jours": 39,
+       "mediane_ug_m3": 5.4,
+       "q1_ug_m3": 4.4,
+       "q3_ug_m3": 7.3
+      },
+      {
+       "de_c": 24.0,
+       "a_c": 26.0,
+       "jours": 27,
+       "mediane_ug_m3": 5.5,
+       "q1_ug_m3": 4.3,
+       "q3_ug_m3": 7.0
+      },
+      {
+       "de_c": 26.0,
+       "a_c": 28.0,
+       "jours": 25,
+       "mediane_ug_m3": 5.6,
+       "q1_ug_m3": 4.8,
+       "q3_ug_m3": 6.8
+      }
+     ]
+    }
+   }
+  },
+  "verdict_d2_4": "nuancée",
+  "verdict_sans_2020": "nuancée"
+ },
+ "lignes": []
+}

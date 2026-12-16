@@ -45,7 +45,7 @@
   function dessiner(etat) {
     const largeur = Math.max(zone.clientWidth, 300);
     const etroit = largeur < 600;
-    const marges = { haut: 22, droite: 10, gauche: etroit ? 34 : 44 };
+    const marges = { haut: 30, droite: 10, gauche: etroit ? 34 : 44 };
     const hauteurFrise = etroit ? 230 : 300;
     const ecartBas = 46;
     const hauteurBarres = etroit ? 80 : 100;
@@ -78,9 +78,9 @@
       .attr("transform", "translate(" + marges.gauche + ",0)")
       .call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(6).tickFormat((v) => nombre(v, 1)))
       .call((g) => g.select(".domain").remove());
-    svg.append("text").attr("class", "axe-titre").attr("x", marges.gauche).attr("y", 12).attr("text-anchor", "end").text("m");
+    svg.append("text").attr("class", "axe-titre").attr("x", 0).attr("y", 12).text("Hauteur du pic (m)");
 
-    const annees = etroit ? [1970, 1990, 2010] : d3.range(1970, 2030, 10);
+    const annees = etroit ? [1980, 2000, 2020] : d3.range(1980, 2030, 10);
     [basFrise, basBarres].forEach((base) => {
       svg.append("g").attr("class", "axe")
         .attr("transform", "translate(0," + base + ")")
@@ -136,9 +136,11 @@
     c.seuil.append("line").attr("class", "ligne-seuil")
       .attr("x1", etat.echelles.x.range()[0]).attr("x2", largeur - 10)
       .attr("y1", y(r.seuil_m)).attr("y2", y(r.seuil_m));
-    c.seuil.append("text").attr("class", "etiquette-seuil")
-      .attr("x", etat.echelles.x.range()[0] + 4).attr("y", y(r.seuil_m) + 14)
-      .text("Seuil " + nombre(r.seuil_m, 2) + " m");
+    ["etiquette-halo", "etiquette-seuil"].forEach((classe) => {
+      c.seuil.append("text").attr("class", classe)
+        .attr("x", etat.echelles.x.range()[0] + 4).attr("y", y(r.seuil_m) + 20)
+        .text("Seuil " + nombre(r.seuil_m, 2) + " m");
+    });
 
     c.points.selectAll("circle").data(r.evenements, (e) => e.pic).join("circle")
       .attr("class", "forme-crue")

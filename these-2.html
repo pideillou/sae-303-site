@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thèse 2 : plus il fait chaud, plus l'air de Limoges est-il pollué ? | Eau et climat à Limoges</title>
+  <meta name="description" content="Température maximale et pollution de l'air à Limoges de 2019 à 2025. Verdict nuancé : l'ozone monte avec la chaleur, le dioxyde d'azote et les particules fines non.">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/vendor/d3.v7.9.0.min.js" defer></script>
+  <script src="assets/js/these2.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="marque" href="index.html">
+        <svg class="marque__logo" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M10 1C10 1 2 10.5 2 15.5a8 8 0 0 0 16 0C18 10.5 10 1 10 1Z"/></svg>
+        Eau et climat à Limoges
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="navigation">
+          <li><a href="index.html#theses">Les thèses</a></li>
+          <li><a href="index.html#methode">Méthode</a></li>
+          <li><a href="index.html#sources">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="conteneur contenu">
+    <nav aria-label="Fil d'Ariane">
+      <ol class="ariane">
+        <li><a href="index.html">Accueil</a></li>
+        <li><span aria-current="page">Thèse 2</span></li>
+      </ol>
+    </nav>
+
+    <section class="introduction" aria-labelledby="titre-these">
+      <p class="statut"><span>Thèse 2</span> <span class="badge badge--nuancee">Nuancée</span></p>
+      <h1 id="titre-these">« Plus il fait chaud, plus l'air de Limoges est pollué »</h1>
+      <p class="chapeau">Nous avons comparé, jour par jour, la température maximale à Limoges-Bellegarde et trois polluants mesurés à la station Limoges-Berland, de février 2019 à décembre 2025.</p>
+    </section>
+
+    <section class="verdict verdict--nuancee" aria-labelledby="titre-verdict">
+      <h2 id="titre-verdict">Verdict : thèse nuancée</h2>
+      <p>Un jour plus chaud que d'habitude pour la saison a en général plus d'ozone. En revanche, la chaleur ne fait pas nettement monter le dioxyde d'azote ni les particules fines. L'air n'est donc pas « plus pollué » en général quand il fait chaud : il contient surtout plus d'ozone.</p>
+    </section>
+
+    <section aria-labelledby="titre-chiffres">
+      <h2 id="titre-chiffres">Le lien entre chaleur et pollution, sans l'effet des saisons</h2>
+      <p class="graphique__aide">Pour chaque jour, nous comparons l'écart à la normale du mois : un jour plus chaud que d'habitude est-il plus pollué que d'habitude ? Le lien va de -1 à 1. À partir de 0,3, nous disons que le polluant monte avec la chaleur.</p>
+      <ul class="chiffres" id="chiffres-polluants">
+        <li class="chiffre">
+          <span class="chiffre__libelle">Ozone (O₃)</span>
+          <span class="chiffre__valeur" data-valeur="rho-O3">0,55</span>
+          <span class="chiffre__note" data-valeur="classe-O3">monte avec la chaleur</span>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre__libelle">Dioxyde d'azote (NO₂)</span>
+          <span class="chiffre__valeur" data-valeur="rho-NO2">0,20</span>
+          <span class="chiffre__note" data-valeur="classe-NO2">pas de lien net</span>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre__libelle">Particules fines (PM2,5)</span>
+          <span class="chiffre__valeur" data-valeur="rho-PM2.5">0,18</span>
+          <span class="chiffre__note" data-valeur="classe-PM2.5">pas de lien net</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="graphique" aria-labelledby="titre-graphique">
+      <h2 id="titre-graphique">La pollution selon la température du jour</h2>
+      <p class="graphique__aide">Pour chaque tranche de 2 °C, le trait donne la concentration médiane des jours de la tranche, et la bande la moitié centrale de ces jours. Choisissez une saison pour voir le lien quand la saison ne change pas. Survolez ou touchez une tranche pour voir ses valeurs.</p>
+
+      <fieldset class="periodes">
+        <legend>Période affichée</legend>
+        <label><input type="radio" name="periode" value="annee" checked> Toute l'année</label>
+        <label><input type="radio" name="periode" value="hiver"> Hiver</label>
+        <label><input type="radio" name="periode" value="printemps"> Printemps</label>
+        <label><input type="radio" name="periode" value="été"> Été</label>
+        <label><input type="radio" name="periode" value="automne"> Automne</label>
+      </fieldset>
+
+      <ul class="legende" aria-label="Légende des graphiques">
+        <li><svg width="22" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="ligne-mediane"/></svg> Médiane des jours de la tranche</li>
+        <li><svg width="14" height="12" aria-hidden="true" focusable="false"><rect x="0" y="1" width="14" height="10" class="bande-quartiles"/></svg> Moitié centrale des jours (du 1er au 3e quartile)</li>
+      </ul>
+
+      <figure class="graphique__figure">
+        <div id="graphiques" class="petits-multiples">
+          <p class="graphique__attente">Chargement des graphiques…</p>
+        </div>
+        <p id="infobulle" class="infobulle" aria-live="polite"></p>
+        <figcaption class="source">Sources : Météo-France, température maximale du jour à Limoges-Bellegarde (87085006) ; Geod'air (Ineris, LCSQA), mesures d'Atmo Nouvelle-Aquitaine à Limoges-Berland (FR35027), extraites le 7 décembre 2026. Concentrations en µg/m³ : ozone en maximum horaire du jour, dioxyde d'azote et particules fines en moyenne du jour. Tranches d'au moins 20 jours.</figcaption>
+      </figure>
+
+      <details class="tableau">
+        <summary>Afficher le tableau des valeurs</summary>
+        <div class="tableau__defilement">
+          <table>
+            <caption>Concentrations par tranche de température, <span data-valeur="periode">toute l'année</span>, en µg/m³</caption>
+            <thead>
+              <tr><th scope="col">Polluant</th><th scope="col">Tranche</th><th scope="col">Jours</th><th scope="col">Médiane</th><th scope="col">1er quartile</th><th scope="col">3e quartile</th></tr>
+            </thead>
+            <tbody id="tableau-corps">
+              <tr><td colspan="6">Le tableau se remplit au chargement des données.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <div class="colonnes">
+      <section aria-labelledby="titre-methode">
+        <h2 id="titre-methode">Notre méthode</h2>
+        <ul class="puces">
+          <li>En été il fait chaud et il y a plus d'ozone, en hiver il fait froid et l'on se chauffe. Pour ne pas confondre la chaleur et la saison, nous comparons chaque jour à la normale de son mois.</li>
+          <li>Sur toute l'année, le dioxyde d'azote semble baisser quand il fait chaud (<span data-valeur="brut-NO2">-0,32</span>). Une fois l'effet des saisons retiré, il monte même un peu (<span data-valeur="rho-NO2">0,20</span>) : c'était la saison, pas la chaleur.</li>
+          <li>Le seuil de 0,3, un lien « moyen », a été fixé avant le calcul. Avec 2 500 jours, un lien plus faible peut passer un test statistique sans rien vouloir dire.</li>
+          <li>Le même calcul sans 2020, année des confinements, donne le même verdict.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="titre-limites">
+        <h2 id="titre-limites">Les limites</h2>
+        <ul class="puces">
+          <li>Un lien ne prouve pas une cause : la chaleur va souvent avec le soleil et l'air calme, qui jouent aussi sur la pollution.</li>
+          <li>En été seulement, les trois polluants montent avec la chaleur. Ce n'est pas notre critère, qui regarde toute l'année, mais cela montre que les jours de forte chaleur peuvent aussi être chargés en particules.</li>
+          <li>Une seule station de mesure de l'air, et sept années de données.</li>
+        </ul>
+      </section>
+    </div>
+
+    <nav class="suite" aria-label="Autres thèses">
+      <a href="index.html#theses">← Toutes les thèses</a>
+      <a href="these-3.html">Thèse 3 →</a>
+    </nav>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied__interieur">
+      <div>
+        <p class="pied__auteurs">Justine Segrestan et Paul Pideill</p>
+        <p>BUT MMI, IUT du Limousin. SAÉ 3.03, décembre 2026.</p>
+      </div>
+      <div class="pied__liens">
+        <p>Données : Hub'Eau, Météo-France, Geod'air</p>
+        <p>Code, journaux et IAgraphie dans le dépôt du projet</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
