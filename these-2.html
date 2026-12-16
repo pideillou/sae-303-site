@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thèse 2 : plus il fait chaud, plus l'air de Limoges est-il pollué ? | Eau et climat à Limoges</title>
   <meta name="description" content="Température maximale et pollution de l'air à Limoges de 2019 à 2025. Verdict nuancé : l'ozone monte avec la chaleur, le dioxyde d'azote et les particules fines non.">
+  <meta name="theme-color" content="#071a26">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/vendor/d3.v7.9.0.min.js" defer></script>
   <script src="assets/js/these2.js" defer></script>
@@ -28,19 +32,27 @@
     </div>
   </header>
 
-  <main id="contenu" class="conteneur contenu">
-    <nav aria-label="Fil d'Ariane">
-      <ol class="ariane">
-        <li><a href="index.html">Accueil</a></li>
-        <li><span aria-current="page">Thèse 2</span></li>
-      </ol>
-    </nav>
+  <main id="contenu">
+    <div class="hero">
+      <div class="conteneur hero__interieur">
+        <div>
+        <nav aria-label="Fil d'Ariane">
+          <ol class="ariane">
+            <li><a href="index.html">Accueil</a></li>
+            <li><span aria-current="page">Thèse 2</span></li>
+          </ol>
+        </nav>
+        <section class="introduction" aria-labelledby="titre-these">
+          <p class="statut"><span>Thèse 2</span> <span class="badge badge--nuancee">Nuancée</span></p>
+          <h1 id="titre-these">« Plus il fait chaud, plus l'air de Limoges est pollué »</h1>
+          <p class="chapeau">Nous avons comparé, jour par jour, la température maximale à Limoges-Bellegarde et trois polluants mesurés à la station Limoges-Berland, de février 2019 à décembre 2025.</p>
+        </section>
+        </div>
+        <p class="hero__chiffre"><span class="hero__valeur">1 sur 3</span><span class="hero__legende">polluants qui montent nettement avec la chaleur : l'ozone</span></p>
+      </div>
+    </div>
 
-    <section class="introduction" aria-labelledby="titre-these">
-      <p class="statut"><span>Thèse 2</span> <span class="badge badge--nuancee">Nuancée</span></p>
-      <h1 id="titre-these">« Plus il fait chaud, plus l'air de Limoges est pollué »</h1>
-      <p class="chapeau">Nous avons comparé, jour par jour, la température maximale à Limoges-Bellegarde et trois polluants mesurés à la station Limoges-Berland, de février 2019 à décembre 2025.</p>
-    </section>
+    <div class="conteneur contenu">
 
     <section class="verdict verdict--nuancee" aria-labelledby="titre-verdict">
       <h2 id="titre-verdict">Verdict : thèse nuancée</h2>
@@ -135,6 +147,7 @@
       <a href="index.html#theses">← Toutes les thèses</a>
       <a href="these-3.html">Thèse 3 →</a>
     </nav>
+    </div>
   </main>
 
   <footer class="pied">

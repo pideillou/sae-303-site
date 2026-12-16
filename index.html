@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>L'eau et le climat à Limoges : cinq thèses vérifiées avec les données</title>
   <meta name="description" content="Débits de la Vienne, pluie, chaleur et pollution de l'air à Limoges : cinq idées reçues vérifiées avec des données publiques. SAÉ 3.03, BUT MMI Limoges.">
+  <meta name="theme-color" content="#071a26">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -26,89 +30,104 @@
     </div>
   </header>
 
-  <main id="contenu" class="conteneur contenu">
-    <section class="introduction" aria-labelledby="titre-page">
-      <p class="surtitre">SAÉ 3.03, récit de données</p>
-      <h1 id="titre-page">L'eau et le climat à Limoges : cinq idées reçues passées au crible des données</h1>
-      <p class="chapeau">Débits de la Vienne, pluie, chaleur et pollution de l'air. Pour chaque thèse, nous avons fixé nos critères avant de regarder les données, puis nous publions le verdict, même quand il nous donne tort.</p>
+  <main id="contenu">
+    <div class="hero hero--accueil">
+      <div class="conteneur hero__interieur">
+        <section aria-labelledby="titre-page">
+          <p class="surtitre">SAÉ 3.03, récit de données</p>
+          <h1 id="titre-page">Cinq idées reçues sur l'eau et le climat à Limoges, passées au crible des mesures</h1>
+          <p class="chapeau">Débits de la Vienne, pluie, chaleur et pollution de l'air. Pour chaque thèse, nous avons fixé nos critères avant de regarder les données, puis nous publions le verdict, même quand il nous donne tort.</p>
+        </section>
+        <figure class="hydro">
+          <svg viewBox="0 0 1200 264" role="img" aria-labelledby="hydro-titre hydro-desc">
+            <title id="hydro-titre">Débit moyen de chaque hiver et de chaque été de la Vienne, 1951-2025</title>
+            <desc id="hydro-desc">La courbe des hivers reste presque toujours bien au-dessus de celle des étés. La station n'a pas de mesures de 1982 à 1993.</desc>
+            <rect class="hydro__trou" x="496.0" y="10" width="192.0" height="226"/>
+            <text class="hydro__trou-texte" x="592.0" y="224" text-anchor="middle">pas de mesures</text>
+            <path class="hydro__aire" d="M8.0 109.6 L24.0 131.0 L40.0 102.5 L56.0 197.4 L72.0 78.6 L88.0 189.1 L104.0 165.3 L120.0 160.3 L136.0 123.6 L152.0 118.8 L168.0 98.8 L184.0 102.9 L200.0 169.8 L216.0 182.0 L232.0 189.0 L248.0 31.1 L264.0 87.4 L280.0 109.7 L296.0 123.0 L312.0 71.6 L328.0 165.8 L344.0 175.7 L360.0 158.8 L376.0 125.3 L392.0 122.5 L408.0 162.5 L424.0 66.3 L440.0 114.5 L456.0 149.6 L472.0 101.0 L488.0 111.5 L488.0 236 L8.0 236 Z M696.0 20.8 L712.0 64.0 L728.0 127.7 L744.0 152.4 L760.0 124.2 L776.0 146.0 L792.0 121.6 L808.0 129.8 L824.0 178.0 L840.0 106.3 L856.0 121.5 L872.0 169.2 L888.0 181.1 L904.0 146.2 L920.0 153.6 L936.0 158.0 L952.0 152.7 L968.0 181.8 L984.0 147.9 L1000.0 96.5 L1016.0 115.4 L1032.0 159.1 L1048.0 145.6 L1064.0 211.2 L1080.0 78.6 L1096.0 192.3 L1112.0 100.9 L1128.0 85.2 L1144.0 147.8 L1160.0 192.2 L1176.0 97.7 L1192.0 114.2 L1192.0 236 L696.0 236 Z"/>
+            <path class="hydro__hiver" d="M8.0 109.6 L24.0 131.0 L40.0 102.5 L56.0 197.4 L72.0 78.6 L88.0 189.1 L104.0 165.3 L120.0 160.3 L136.0 123.6 L152.0 118.8 L168.0 98.8 L184.0 102.9 L200.0 169.8 L216.0 182.0 L232.0 189.0 L248.0 31.1 L264.0 87.4 L280.0 109.7 L296.0 123.0 L312.0 71.6 L328.0 165.8 L344.0 175.7 L360.0 158.8 L376.0 125.3 L392.0 122.5 L408.0 162.5 L424.0 66.3 L440.0 114.5 L456.0 149.6 L472.0 101.0 L488.0 111.5 M696.0 20.8 L712.0 64.0 L728.0 127.7 L744.0 152.4 L760.0 124.2 L776.0 146.0 L792.0 121.6 L808.0 129.8 L824.0 178.0 L840.0 106.3 L856.0 121.5 L872.0 169.2 L888.0 181.1 L904.0 146.2 L920.0 153.6 L936.0 158.0 L952.0 152.7 L968.0 181.8 L984.0 147.9 L1000.0 96.5 L1016.0 115.4 L1032.0 159.1 L1048.0 145.6 L1064.0 211.2 L1080.0 78.6 L1096.0 192.3 L1112.0 100.9 L1128.0 85.2 L1144.0 147.8 L1160.0 192.2 L1176.0 97.7 L1192.0 114.2"/>
+            <path class="hydro__ete" d="M8.0 188.0 L24.0 225.7 L40.0 217.9 L56.0 211.5 L72.0 214.3 L88.0 203.2 L104.0 211.1 L120.0 162.6 L136.0 217.2 L152.0 204.5 L168.0 213.3 L184.0 212.5 L200.0 170.8 L216.0 217.7 L232.0 208.8 L248.0 199.6 L264.0 212.8 L280.0 197.2 L296.0 185.5 L312.0 203.3 L328.0 175.2 L344.0 207.2 L360.0 201.2 L376.0 218.8 L392.0 206.8 L408.0 220.7 L424.0 155.0 L440.0 197.7 L456.0 197.2 L472.0 184.5 L488.0 178.4 M696.0 192.8 L712.0 206.9 L728.0 214.1 L744.0 185.9 L760.0 206.0 L776.0 207.5 L792.0 195.5 L808.0 173.5 L824.0 197.0 L840.0 213.4 L856.0 202.2 L872.0 214.0 L888.0 212.2 L904.0 176.3 L920.0 183.2 L936.0 205.7 L952.0 177.8 L968.0 217.9 L984.0 197.0 L1000.0 186.6 L1016.0 200.5 L1032.0 213.6 L1048.0 188.2 L1064.0 208.9 L1080.0 199.0 L1096.0 211.8 L1112.0 209.9 L1128.0 191.2 L1144.0 211.8 L1160.0 211.5 L1176.0 172.9 L1192.0 214.9"/>
+            <text class="hydro__annee" x="152.0" y="256" text-anchor="middle">1960</text><text class="hydro__annee" x="472.0" y="256" text-anchor="middle">1980</text><text class="hydro__annee" x="792.0" y="256" text-anchor="middle">2000</text><text class="hydro__annee" x="1112.0" y="256" text-anchor="middle">2020</text>
+          </svg>
+          <figcaption><span class="hydro__cle hydro__cle--hiver">Débit moyen de chaque hiver</span> <span class="hydro__cle hydro__cle--ete">Débit moyen de chaque été</span> <span>La Vienne au Palais-sur-Vienne, 1951-2025</span></figcaption>
+        </figure>
+        <ul class="stats" aria-label="Le projet en chiffres">
+          <li><span class="stats__valeur">75 ans</span> <span class="stats__note">de débits de la Vienne, de 1951 à 2025</span></li>
+          <li><span class="stats__valeur">69 crues</span> <span class="stats__note">au-dessus de 1,86 m depuis 1970</span></li>
+          <li><span class="stats__valeur">2 495 jours</span> <span class="stats__note">d'ozone et de température comparés, de 2019 à 2025</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="conteneur contenu">
+      <section id="theses" aria-labelledby="titre-theses">
+        <p class="surtitre surtitre--clair">Le verdict en un coup d'œil</p>
+        <h2 id="titre-theses">Ce que disent les données</h2>
+        <ul class="tableau-verdicts">
+          <li class="ligne-these ligne-these--cliquable">
+            <span class="ligne-these__numero" aria-hidden="true">03</span>
+            <h3 class="ligne-these__titre"><a href="these-3.html"><span class="visuellement-cache">Thèse 3 : </span>La Vienne coule beaucoup plus fort en hiver qu'en été</a></h3>
+            <p class="ligne-these__chiffre"><span class="ligne-these__valeur">2,95×</span> <span class="ligne-these__note">l'hiver sur l'été, une année sur deux</span></p>
+            <p class="ligne-these__verdict"><span class="badge badge--nuancee">Nuancée</span> <span>Vraie si « beaucoup » veut dire 2 fois plus. Au-delà de 2,26 fois, on ne peut plus trancher.</span></p>
+          </li>
+          <li class="ligne-these ligne-these--cliquable">
+            <span class="ligne-these__numero" aria-hidden="true">04</span>
+            <h3 class="ligne-these__titre"><a href="these-4.html"><span class="visuellement-cache">Thèse 4 : </span>Les crues sont de plus en plus fréquentes</a></h3>
+            <p class="ligne-these__chiffre"><span class="ligne-these__valeur">1,54 → 0,93</span> <span class="ligne-these__note">crues par an, avant et depuis 1998</span></p>
+            <p class="ligne-these__verdict"><span class="badge badge--refutee">Réfutée</span> <span>Pas de hausse depuis 1970. Au seuil principal, les crues sont même moins fréquentes.</span></p>
+          </li>
+          <li class="ligne-these ligne-these--cliquable">
+            <span class="ligne-these__numero" aria-hidden="true">02</span>
+            <h3 class="ligne-these__titre"><a href="these-2.html"><span class="visuellement-cache">Thèse 2 : </span>Plus il fait chaud, plus l'air de Limoges est pollué</a></h3>
+            <p class="ligne-these__chiffre"><span class="ligne-these__valeur">1 sur 3</span> <span class="ligne-these__note">polluants monte nettement avec la chaleur : l'ozone</span></p>
+            <p class="ligne-these__verdict"><span class="badge badge--nuancee">Nuancée</span> <span>Plus d'ozone les jours chauds, mais pas nettement plus de dioxyde d'azote ni de particules.</span></p>
+          </li>
+          <li class="ligne-these ligne-these--attente">
+            <span class="ligne-these__numero" aria-hidden="true">05</span>
+            <h3 class="ligne-these__titre"><span class="visuellement-cache">Thèse 5 : </span>Après une forte pluie, le plus haut niveau arrive dès le lendemain</h3>
+            <p class="ligne-these__chiffre"><span class="ligne-these__note">Pluie horaire à Bellegarde et Eymoutiers, hauteur de la Vienne au Pont-Neuf.</span></p>
+            <p class="ligne-these__verdict"><span class="badge badge--en-cours">Analyse à venir</span></p>
+          </li>
+          <li class="ligne-these ligne-these--attente">
+            <span class="ligne-these__numero" aria-hidden="true">01</span>
+            <h3 class="ligne-these__titre"><span class="visuellement-cache">Thèse 1 : </span>Les étiages sont de plus en plus fréquents</h3>
+            <p class="ligne-these__chiffre"><span class="ligne-these__note">Mise de côté : les barrages et les lâchers d'eau rendent les débits d'été trop artificiels pour conclure.</span></p>
+            <p class="ligne-these__verdict"><span class="badge badge--abandonnee">Abandonnée</span></p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section id="methode" class="methode-sombre" aria-labelledby="titre-methode">
+      <div class="conteneur">
+        <h2 id="titre-methode">Comment nous travaillons</h2>
+        <ol class="etapes">
+          <li class="etape">
+            <h3>Des critères fixés d'avance</h3>
+            <p>Avant tout calcul, nous écrivons ce qui confirmerait ou réfuterait la thèse. Chaque décision est datée dans un journal.</p>
+          </li>
+          <li class="etape">
+            <h3>Des données publiques</h3>
+            <p>Hub'Eau pour la Vienne, Météo-France pour la pluie et la température, Geod'air pour la qualité de l'air.</p>
+          </li>
+          <li class="etape">
+            <h3>Des calculs vérifiables</h3>
+            <p>Chaque calcul est fait par un script Python et peut être relancé à l'identique.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section id="theses" aria-labelledby="titre-theses">
-      <h2 id="titre-theses">Les cinq thèses</h2>
-      <ul class="grille-theses">
-        <li class="carte">
-          <div class="carte__entete">
-            <span class="carte__numero">Thèse 1</span>
-            <span class="badge badge--abandonnee">Abandonnée</span>
-          </div>
-          <h3 class="carte__titre">Les étiages sont de plus en plus fréquents</h3>
-          <p class="carte__resume">Mise de côté : les barrages et les lâchers d'eau rendent les débits d'été trop artificiels pour conclure.</p>
-        </li>
-        <li class="carte carte--cliquable">
-          <div class="carte__entete">
-            <span class="carte__numero">Thèse 2</span>
-            <span class="badge badge--nuancee">Nuancée</span>
-          </div>
-          <h3 class="carte__titre"><a class="carte__lien" href="these-2.html">Plus il fait chaud, plus l'air de Limoges est pollué</a></h3>
-          <p class="carte__resume">Un jour plus chaud que d'habitude a plus d'ozone, mais pas nettement plus de dioxyde d'azote ni de particules fines.</p>
-          <p class="carte__action" aria-hidden="true">Lire l'analyse →</p>
-        </li>
-        <li class="carte carte--cliquable">
-          <div class="carte__entete">
-            <span class="carte__numero">Thèse 3</span>
-            <span class="badge badge--nuancee">Nuancée</span>
-          </div>
-          <h3 class="carte__titre"><a class="carte__lien" href="these-3.html">La Vienne coule beaucoup plus fort en hiver qu'en été</a></h3>
-          <p class="carte__resume">Une année sur deux, l'hiver coule au moins 2,95 fois plus fort que l'été. Le verdict dépend de ce que l'on appelle « beaucoup ».</p>
-          <p class="carte__action" aria-hidden="true">Lire l'analyse →</p>
-        </li>
-        <li class="carte carte--cliquable">
-          <div class="carte__entete">
-            <span class="carte__numero">Thèse 4</span>
-            <span class="badge badge--refutee">Réfutée</span>
-          </div>
-          <h3 class="carte__titre"><a class="carte__lien" href="these-4.html">Les crues sont de plus en plus fréquentes</a></h3>
-          <p class="carte__resume">Depuis 1970, les crues de la Vienne ne sont pas plus fréquentes : 1,54 par an avant 1998, 0,93 depuis.</p>
-          <p class="carte__action" aria-hidden="true">Lire l'analyse →</p>
-        </li>
-        <li class="carte">
-          <div class="carte__entete">
-            <span class="carte__numero">Thèse 5</span>
-            <span class="badge badge--en-cours">En cours</span>
-          </div>
-          <h3 class="carte__titre">Après une forte pluie, le plus haut niveau arrive dès le lendemain</h3>
-          <p class="carte__resume">Pluie à Bellegarde et Eymoutiers, hauteur de la Vienne au Pont-Neuf à Limoges.</p>
-          <p class="carte__a-venir">Analyse à venir</p>
-        </li>
-      </ul>
-    </section>
-
-    <section id="methode" aria-labelledby="titre-methode">
-      <h2 id="titre-methode">Comment nous travaillons</h2>
-      <ol class="etapes">
-        <li class="etape">
-          <h3>Des critères fixés d'avance</h3>
-          <p>Avant tout calcul, nous écrivons ce qui confirmerait ou réfuterait la thèse. Chaque décision est datée dans un journal.</p>
-        </li>
-        <li class="etape">
-          <h3>Des données publiques</h3>
-          <p>Hub'Eau pour la Vienne, Météo-France pour la pluie et la température, Geod'air pour la qualité de l'air.</p>
-        </li>
-        <li class="etape">
-          <h3>Des calculs vérifiables</h3>
-          <p>Chaque calcul est fait par un script Python et peut être relancé à l'identique.</p>
-        </li>
-      </ol>
-    </section>
-
-    <section id="sources" aria-labelledby="titre-sources">
-      <h2 id="titre-sources">Sources des données</h2>
-      <ul class="sources">
-        <li><a href="https://hubeau.eaufrance.fr/page/api-hydrometrie">Hub'Eau, API Hydrométrie</a> : débits et hauteurs de la Vienne, données du Service central Vigicrues. Licence Ouverte 2.0, téléchargées le 8 décembre 2026.</li>
-        <li><a href="https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes">Météo-France, données climatologiques de base</a> : pluie et température de la Haute-Vienne. Licence Ouverte 2.0, téléchargées le 8 décembre 2026.</li>
-        <li><a href="https://www.geodair.fr/donnees/export-advanced">Geod'air (Ineris, LCSQA)</a> : mesures d'Atmo Nouvelle-Aquitaine à Limoges-Berland. Licence Ouverte, extraites le 7 décembre 2026.</li>
-      </ul>
-    </section>
+    <div class="conteneur contenu">
+      <section id="sources" aria-labelledby="titre-sources">
+        <h2 id="titre-sources">Sources des données</h2>
+        <ul class="sources">
+          <li><a href="https://hubeau.eaufrance.fr/page/api-hydrometrie">Hub'Eau, API Hydrométrie</a> : débits et hauteurs de la Vienne, données du Service central Vigicrues. Licence Ouverte 2.0, téléchargées le 8 décembre 2026.</li>
+          <li><a href="https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes">Météo-France, données climatologiques de base</a> : pluie et température de la Haute-Vienne. Licence Ouverte 2.0, téléchargées le 8 décembre 2026.</li>
+          <li><a href="https://www.geodair.fr/donnees/export-advanced">Geod'air (Ineris, LCSQA)</a> : mesures d'Atmo Nouvelle-Aquitaine à Limoges-Berland. Licence Ouverte, extraites le 7 décembre 2026.</li>
+        </ul>
+      </section>
+    </div>
   </main>
 
   <footer class="pied">
@@ -120,6 +139,7 @@
       <div class="pied__liens">
         <p>Données : Hub'Eau, Météo-France, Geod'air</p>
         <p>Code, journaux et IAgraphie dans le dépôt du projet</p>
+        <p>Polices Inter et Space Grotesk, licence SIL Open Font</p>
       </div>
     </div>
   </footer>

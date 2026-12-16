@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thèse 3 : la Vienne coule-t-elle beaucoup plus fort en hiver qu'en été ? | Eau et climat à Limoges</title>
   <meta name="description" content="Débit moyen de chaque hiver et de chaque été de la Vienne au Palais-sur-Vienne, de 1951 à 2025. Verdict nuancé : tout dépend de ce que l'on appelle « beaucoup ».">
+  <meta name="theme-color" content="#071a26">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/vendor/d3.v7.9.0.min.js" defer></script>
   <script src="assets/js/these3.js" defer></script>
@@ -28,19 +32,47 @@
     </div>
   </header>
 
-  <main id="contenu" class="conteneur contenu">
-    <nav aria-label="Fil d'Ariane">
-      <ol class="ariane">
-        <li><a href="index.html">Accueil</a></li>
-        <li><span aria-current="page">Thèse 3</span></li>
-      </ol>
-    </nav>
+  <main id="contenu">
+    <div class="hero">
+      <div class="conteneur hero__interieur">
+        <div>
+        <nav aria-label="Fil d'Ariane">
+          <ol class="ariane">
+            <li><a href="index.html">Accueil</a></li>
+            <li><span aria-current="page">Thèse 3</span></li>
+          </ol>
+        </nav>
+        <section class="introduction" aria-labelledby="titre-these">
+          <p class="statut"><span>Thèse 3</span> <span class="badge badge--nuancee">Nuancée</span></p>
+          <h1 id="titre-these">« La Vienne coule beaucoup plus fort en hiver qu'en été »</h1>
+          <p class="chapeau">Nous avons comparé le débit moyen de chaque hiver et de chaque été de la Vienne au Palais-sur-Vienne, juste en amont de Limoges, de 1951 à 2025.</p>
+        </section>
+        </div>
+        <p class="hero__chiffre"><span class="hero__valeur"><span data-valeur="mediane">2,95</span>×</span><span class="hero__legende">rapport médian hiver / été sur <span data-valeur="annees">63</span> années (1951-2025)</span></p>
+      </div>
+    </div>
 
-    <section class="introduction" aria-labelledby="titre-these">
-      <p class="statut"><span>Thèse 3</span> <span class="badge badge--nuancee">Nuancée</span></p>
-      <h1 id="titre-these">« La Vienne coule beaucoup plus fort en hiver qu'en été »</h1>
-      <p class="chapeau">Nous avons comparé le débit moyen de chaque hiver et de chaque été de la Vienne au Palais-sur-Vienne, juste en amont de Limoges, de 1951 à 2025.</p>
+    <section class="fourchette" aria-labelledby="titre-fourchette">
+      <div class="conteneur">
+        <div class="fourchette__tete">
+          <h2 id="titre-fourchette">Où tombe votre seuil de «&nbsp;beaucoup&nbsp;»&nbsp;?</h2>
+          <p>Avec <span data-valeur="seuil">2,0</span> fois plus : <strong id="fourchette-verdict" class="badge badge--confirmee" data-valeur="verdict-seuil">confirmée</strong></p>
+        </div>
+        <div class="echelle" aria-hidden="true">
+          <div class="echelle__barre">
+            <span class="echelle__zone echelle__zone--oui" id="zone-oui" style="width: 42%"></span>
+            <span class="echelle__zone echelle__zone--peut-etre" id="zone-peut-etre" style="left: 42%; width: 38%"></span>
+          </div>
+          <span class="echelle__mediane" id="repere-mediane" style="left: 65%">médiane <span data-valeur="mediane">2,95</span></span>
+          <span class="echelle__seuil" id="repere-seuil" style="left: 33.3%"></span>
+          <span class="echelle__fourchette" id="repere-fourchette" style="left: 61%">fourchette probable : <span data-valeur="marge-bas">2,26</span> à <span data-valeur="marge-haut">3,40</span></span>
+          <ul class="echelle__graduations"><li>1×</li><li>2×</li><li>3×</li><li>4×</li></ul>
+        </div>
+        <p class="fourchette__aide">Vert : la thèse est confirmée. Orange : nos données ne permettent pas de trancher. Rouge : elle serait fausse. <a href="#seuil">Déplacez le curseur sous le graphique</a> pour changer de seuil.</p>
+      </div>
     </section>
+
+    <div class="conteneur contenu">
 
     <section class="verdict verdict--nuancee" aria-labelledby="titre-verdict">
       <h2 id="titre-verdict">Verdict : thèse nuancée</h2>
@@ -141,6 +173,7 @@
       <a href="index.html#theses">Toutes les thèses</a>
       <a href="these-4.html">Thèse 4 →</a>
     </nav>
+    </div>
   </main>
 
   <footer class="pied">

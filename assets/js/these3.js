@@ -119,6 +119,27 @@
     appliquerSeuil(etat);
   }
 
+  const ECHELLE = [1, 4];
+  const CLASSES_VERDICT = { "confirmée": "badge--confirmee", "nuancée": "badge--nuancee", "réfutée": "badge--refutee" };
+  const position = (valeur) =>
+    (Math.min(Math.max(valeur, ECHELLE[0]), ECHELLE[1]) - ECHELLE[0]) / (ECHELLE[1] - ECHELLE[0]) * 100 + "%";
+
+  function placer(id, proprietes) {
+    const element = document.getElementById(id);
+    if (element) {
+      Object.assign(element.style, proprietes);
+    }
+  }
+
+  function placerEchelle(resume) {
+    const bas = parseFloat(position(resume.marge_95[0]));
+    const haut = parseFloat(position(resume.marge_95[1]));
+    placer("zone-oui", { width: bas + "%" });
+    placer("zone-peut-etre", { left: bas + "%", width: (haut - bas) + "%" });
+    placer("repere-mediane", { left: position(resume.rapport_median) });
+    placer("repere-fourchette", { left: (bas + haut) / 2 + "%" });
+  }
+
   function appliquerSeuil(etat) {
     const seuil = Number(curseur.value);
     sortieSeuil.textContent = nombre(seuil, 1);
@@ -128,7 +149,13 @@
       etat.groupes.classed("sous-seuil", (a) => a.rapport < seuil);
     }
     remplir("annees-seuil", etat.annees.filter((a) => a.rapport >= seuil).length);
-    remplir("verdict-seuil", verdict(seuil, etat.marge));
+    const verdictSeuil = verdict(seuil, etat.marge);
+    remplir("verdict-seuil", verdictSeuil);
+    placer("repere-seuil", { left: position(seuil) });
+    const pastille = document.getElementById("fourchette-verdict");
+    if (pastille) {
+      pastille.className = "badge " + CLASSES_VERDICT[verdictSeuil];
+    }
   }
 
   function erreur() {
@@ -168,6 +195,7 @@
       remplir("annees", etat.annees.length);
       remplir("ecart-hivers", nombre(resume.calibrage_seuil_d3_12.hivers_entre_eux_median, 2));
       remplirTableau(etat.annees);
+      placerEchelle(resume);
 
       dessiner(etat.annees, etat);
       curseur.addEventListener("input", () => appliquerSeuil(etat));
