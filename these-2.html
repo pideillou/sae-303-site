@@ -53,37 +53,14 @@
     </div>
 
     <div class="conteneur contenu">
-
     <section class="verdict verdict--nuancee" aria-labelledby="titre-verdict">
       <h2 id="titre-verdict">Verdict : thèse nuancée</h2>
-      <p>Un jour plus chaud que d'habitude pour la saison a en général plus d'ozone. En revanche, la chaleur ne fait pas nettement monter le dioxyde d'azote ni les particules fines. L'air n'est donc pas « plus pollué » en général quand il fait chaud : il contient surtout plus d'ozone.</p>
-    </section>
-
-    <section aria-labelledby="titre-chiffres">
-      <h2 id="titre-chiffres">Le lien entre chaleur et pollution, sans l'effet des saisons</h2>
-      <p class="graphique__aide">Pour chaque jour, nous comparons l'écart à la normale du mois : un jour plus chaud que d'habitude est-il plus pollué que d'habitude ? Le lien va de -1 à 1. À partir de 0,3, nous disons que le polluant monte avec la chaleur.</p>
-      <ul class="chiffres" id="chiffres-polluants">
-        <li class="chiffre">
-          <span class="chiffre__libelle">Ozone (O₃)</span>
-          <span class="chiffre__valeur" data-valeur="rho-O3">0,55</span>
-          <span class="chiffre__note" data-valeur="classe-O3">monte avec la chaleur</span>
-        </li>
-        <li class="chiffre">
-          <span class="chiffre__libelle">Dioxyde d'azote (NO₂)</span>
-          <span class="chiffre__valeur" data-valeur="rho-NO2">0,20</span>
-          <span class="chiffre__note" data-valeur="classe-NO2">pas de lien net</span>
-        </li>
-        <li class="chiffre">
-          <span class="chiffre__libelle">Particules fines (PM2,5)</span>
-          <span class="chiffre__valeur" data-valeur="rho-PM2.5">0,18</span>
-          <span class="chiffre__note" data-valeur="classe-PM2.5">pas de lien net</span>
-        </li>
-      </ul>
+      <p>Un jour plus chaud que d'habitude pour la saison a nettement plus d'ozone (lien de <span data-valeur="rho-O3">0,55</span>), mais pas nettement plus de dioxyde d'azote (<span data-valeur="rho-NO2">0,20</span>) ni de particules fines (<span data-valeur="rho-PM2.5">0,18</span>). L'air n'est donc pas « plus pollué » en général quand il fait chaud : il contient surtout plus d'ozone.</p>
     </section>
 
     <section class="graphique" aria-labelledby="titre-graphique">
       <h2 id="titre-graphique">La pollution selon la température du jour</h2>
-      <p class="graphique__aide">Pour chaque tranche de 2 °C, le trait donne la concentration médiane des jours de la tranche, et la bande la moitié centrale de ces jours. Choisissez une saison pour voir le lien quand la saison ne change pas. Survolez ou touchez une tranche pour voir ses valeurs.</p>
+      <p class="graphique__aide">Nous comparons chaque jour à la normale de son mois, pour ne pas confondre la chaleur et la saison. Le lien va de -1 à 1 : à partir de 0,3, nous disons que le polluant monte avec la chaleur. Le graphique donne la concentration médiane des jours par tranche de 2 °C : choisissez une saison pour voir le lien quand la saison ne change pas.</p>
 
       <fieldset class="periodes">
         <legend>Période affichée</legend>
@@ -123,25 +100,15 @@
       </details>
     </section>
 
-    <div class="colonnes">
-      <section aria-labelledby="titre-methode">
-        <h2 id="titre-methode">Notre méthode</h2>
-        <ul class="puces">
-          <li>En été il fait chaud et il y a plus d'ozone, en hiver il fait froid et l'on se chauffe. Pour ne pas confondre la chaleur et la saison, nous comparons chaque jour à la normale de son mois.</li>
-          <li>Sur toute l'année, le dioxyde d'azote semble baisser quand il fait chaud (<span data-valeur="brut-NO2">-0,32</span>). Une fois l'effet des saisons retiré, il monte même un peu (<span data-valeur="rho-NO2">0,20</span>) : c'était la saison, pas la chaleur.</li>
-          <li>Le seuil de 0,3, un lien « moyen », a été fixé avant le calcul. Avec 2 500 jours, un lien plus faible peut passer un test statistique sans rien vouloir dire.</li>
-          <li>Le même calcul sans 2020, année des confinements, donne le même verdict.</li>
-        </ul>
-      </section>
-      <section aria-labelledby="titre-limites">
-        <h2 id="titre-limites">Les limites</h2>
-        <ul class="puces">
-          <li>Un lien ne prouve pas une cause : la chaleur va souvent avec le soleil et l'air calme, qui jouent aussi sur la pollution.</li>
-          <li>En été seulement, les trois polluants montent avec la chaleur. Ce n'est pas notre critère, qui regarde toute l'année, mais cela montre que les jours de forte chaleur peuvent aussi être chargés en particules.</li>
-          <li>Une seule station de mesure de l'air, et sept années de données.</li>
-        </ul>
-      </section>
-    </div>
+    <details class="tableau repli">
+      <summary>Comment nous avons compté</summary>
+      <div class="repli__contenu">
+        <p>Pour chaque jour, de février 2019 à décembre 2025, nous calculons l'écart de la température maximale à la médiane de son mois, et pareil pour chaque polluant. Le lien est mesuré entre ces écarts, avec le coefficient de Spearman.</p>
+        <p>Sur toute l'année, le dioxyde d'azote semble baisser quand il fait chaud (<span data-valeur="brut-NO2">-0,32</span>). Une fois l'effet des saisons retiré, il monte même un peu (<span data-valeur="rho-NO2">0,20</span>) : c'était la saison, pas la chaleur.</p>
+        <p>Le seuil de 0,3, un lien « moyen », a été fixé avant le calcul. Avec 2 500 jours, un lien plus faible peut passer un test statistique sans rien vouloir dire. Le même calcul sans 2020, année des confinements, donne le même verdict.</p>
+        <p>Limites : un lien ne prouve pas une cause, car la chaleur va souvent avec le soleil et l'air calme, qui jouent aussi sur la pollution. En été seulement, les trois polluants montent avec la chaleur : ce n'est pas notre critère, qui regarde toute l'année, mais les jours de forte chaleur peuvent aussi être chargés en particules. Nous n'avons qu'une station de mesure de l'air et sept années de données.</p>
+      </div>
+    </details>
 
     <nav class="suite" aria-label="Autres thèses">
       <a href="index.html#theses">← Toutes les thèses</a>

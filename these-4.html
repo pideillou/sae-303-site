@@ -53,36 +53,14 @@
     </div>
 
     <div class="conteneur contenu">
-
     <section class="verdict verdict--refutee" aria-labelledby="titre-verdict">
       <h2 id="titre-verdict">Verdict : thèse réfutée</h2>
-      <p>Les crues ne sont pas plus fréquentes, plutôt l'inverse. Au seuil de <span data-valeur="seuil-principal">1,86</span> m, la Vienne a connu <span data-valeur="moitie-1-principal">1,54</span> crue par an de 1970 à 1997, et <span data-valeur="moitie-2-principal">0,93</span> de 1998 à 2025. À ce seuil, la baisse est nette. Aux deux autres seuils que nous avons vérifiés, elle existe aussi, mais elle peut venir du hasard. Nous ne pouvons donc pas affirmer que les crues diminuent à coup sûr.</p>
-    </section>
-
-    <section aria-labelledby="titre-chiffres">
-      <h2 id="titre-chiffres" class="visuellement-cache">Chiffres clés pour le seuil choisi</h2>
-      <ul class="chiffres">
-        <li class="chiffre">
-          <span class="chiffre__libelle">Crues par an, 1970-1997</span>
-          <span class="chiffre__valeur" data-valeur="moitie-1">1,54</span>
-          <span class="chiffre__note"><span data-valeur="crues-1">43</span> crues en 28 ans, au seuil de <span data-valeur="seuil">1,86</span> m</span>
-        </li>
-        <li class="chiffre">
-          <span class="chiffre__libelle">Crues par an, 1998-2025</span>
-          <span class="chiffre__valeur" data-valeur="moitie-2">0,93</span>
-          <span class="chiffre__note"><span data-valeur="crues-2">26</span> crues en 28 ans, au seuil de <span data-valeur="seuil">1,86</span> m</span>
-        </li>
-        <li class="chiffre">
-          <span class="chiffre__libelle">Tendance sur 56 ans</span>
-          <span class="chiffre__valeur" data-valeur="tendance">Baisse</span>
-          <span class="chiffre__note" data-valeur="tendance-note">nette : le hasard l'explique mal (p = 0,029)</span>
-        </li>
-      </ul>
+      <p>Les crues ne sont pas plus fréquentes, plutôt l'inverse : au seuil de <span data-valeur="seuil-principal">1,86</span> m, la Vienne a connu <span data-valeur="moitie-1-principal">1,54</span> crue par an de 1970 à 1997, et <span data-valeur="moitie-2-principal">0,93</span> de 1998 à 2025. Aux deux autres seuils vérifiés, la baisse existe aussi mais peut venir du hasard : nous ne pouvons pas affirmer que les crues diminuent à coup sûr.</p>
     </section>
 
     <section class="graphique" aria-labelledby="titre-graphique">
       <h2 id="titre-graphique">Chaque crue à sa date, à la hauteur de son pic</h2>
-      <p class="graphique__aide">Un point par crue. En dessous, le nombre de crues de chaque année, avec la moyenne de chaque moitié. Survolez ou touchez un point pour voir sa date, sa hauteur et sa durée.</p>
+      <p class="graphique__aide">Une crue, c'est quand la Vienne atteint <span data-valeur="seuil-principal">1,86</span> m au Palais-sur-Vienne : seuls 1 % des jours vont aussi haut depuis 1970. Des jours de crue séparés de moins de 7 jours forment une seule crue. Un point par crue, et dessous le nombre de crues de chaque année avec la moyenne de chaque moitié.</p>
 
       <ul class="legende" aria-label="Légende du graphique">
         <li><svg width="12" height="12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="5" class="forme-crue"/></svg> Crue (point le plus haut)</li>
@@ -103,7 +81,7 @@
         <p class="curseur__libelle"><label for="seuil">Seuil de crue :</label> <output id="seuil-valeur" for="seuil">1,86 m</output> <span id="seuil-repere" class="curseur__repere">seuil du verdict (1 % des jours)</span></p>
         <input type="range" id="seuil" name="seuil" min="0" max="15" step="1" value="7" aria-describedby="seuil-resultat">
         <div class="curseur__bornes" aria-hidden="true"><span data-valeur="seuil-min">1,60 m</span><span data-valeur="seuil-max">2,20 m</span></div>
-        <p id="seuil-resultat" class="curseur__resultat" aria-live="polite"><span data-valeur="crues-total">69</span> crues en 56 ans à ce seuil.</p>
+        <p id="seuil-resultat" class="curseur__resultat" aria-live="polite">À ce seuil : <strong><span data-valeur="crues-total">69</span> crues en 56 ans</strong>, soit <span data-valeur="moitie-1">1,54</span> par an de 1970 à 1997 et <span data-valeur="moitie-2">0,93</span> de 1998 à 2025. <span data-valeur="tendance-phrase">Sur 56 ans, le nombre de crues baisse nettement : le hasard l'explique mal (p = 0,029).</span></p>
       </div>
 
       <details class="tableau">
@@ -122,26 +100,14 @@
       </details>
     </section>
 
-    <div class="colonnes">
-      <section aria-labelledby="titre-methode">
-        <h2 id="titre-methode">Notre méthode</h2>
-        <ul class="puces">
-          <li>Un jour de crue est un jour où la hauteur atteint <span data-valeur="seuil-principal">1,86</span> m : seuls 1 % des jours mesurés depuis 1970 vont aussi haut, environ 4 jours par an.</li>
-          <li>Ce seuil vient de la rivière elle-même, pas d'un chiffre rond : la hauteur est lue sur une échelle fixée sur la berge, ce n'est pas une profondeur.</li>
-          <li>Des jours de crue séparés de moins de 7 jours forment une seule crue.</li>
-          <li>Le test de Mann-Kendall regarde si les années récentes ont plus souvent plus de crues que les anciennes. Nous l'avons fait à 1,86 m, puis vérifié à <span data-valeur="seuil-p98">1,67</span> m et à <span data-valeur="seuil-p995">2,08</span> m.</li>
-        </ul>
-      </section>
-      <section aria-labelledby="titre-limites">
-        <h2 id="titre-limites">Les limites</h2>
-        <ul class="puces">
-          <li>Les crues sont rares : quelques épisodes de plus ou de moins peuvent changer le résultat.</li>
-          <li>Les années 1980 ont été riches en crues, ce qui fait paraître les décennies suivantes plus calmes. Les crues de 1944 et 1960 sont avant le début de la série.</li>
-          <li>Les barrages stockent de l'eau en hiver et peuvent écrêter les crues. Leur gestion a pu changer depuis 1970, ce que nos données ne mesurent pas.</li>
-          <li>Les données de 2021 à 2025 peuvent encore être corrigées par Vigicrues.</li>
-        </ul>
-      </section>
-    </div>
+    <details class="tableau repli">
+      <summary>Comment nous avons compté</summary>
+      <div class="repli__contenu">
+        <p>Nous utilisons la hauteur maximale de chaque jour, de 1970 à 2025. Le seuil de <span data-valeur="seuil-principal">1,86</span> m vient de la rivière elle-même, pas d'un chiffre rond : la hauteur est lue sur une échelle fixée sur la berge, ce n'est pas une profondeur.</p>
+        <p>Le test de Mann-Kendall regarde si les années récentes ont plus souvent plus de crues que les anciennes. Nous l'avons fait à 1,86 m, puis vérifié à <span data-valeur="seuil-p98">1,67</span> m et à <span data-valeur="seuil-p995">2,08</span> m. La règle du verdict a été écrite avant le calcul.</p>
+        <p>Limites : les crues sont rares, donc quelques épisodes de plus ou de moins peuvent changer le résultat. Les années 1980 ont été riches en crues, ce qui fait paraître les décennies suivantes plus calmes, et les crues de 1944 et 1960 sont avant le début de la série. Les barrages peuvent écrêter les crues et leur gestion a pu changer depuis 1970. Les données de 2021 à 2025 peuvent encore être corrigées par Vigicrues.</p>
+      </div>
+    </details>
 
     <nav class="suite" aria-label="Autres thèses">
       <a href="these-3.html">← Thèse 3</a>

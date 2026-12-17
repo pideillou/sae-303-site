@@ -1514,75 +1514,125 @@ h2 {
   margin-top: 0;
 }
 
-.graphique__zone--basse {
-  min-height: 12rem;
+/* Camembert de la thèse 5 */
+
+.camembert {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem 3rem;
+  align-items: center;
 }
 
-.courbe-episode {
-  fill: none;
-  stroke: var(--hiver);
-  stroke-width: 1.2;
-  stroke-opacity: 0.22;
+@media (min-width: 48em) {
+  .camembert {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  }
 }
 
-.courbe-episode--legende {
-  stroke-opacity: 0.5;
+.camembert__dessin svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
 }
 
-.cible-episode {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 8;
-  cursor: pointer;
+.camembert__source {
+  grid-column: 1 / -1;
 }
 
-.episode.est-active .courbe-episode {
-  stroke: var(--texte);
-  stroke-width: 2.5;
-  stroke-opacity: 1;
-}
-
-.courbe-mediane {
-  fill: none;
-  stroke: var(--nuit);
-  stroke-width: 3.5;
-  stroke-linejoin: round;
-}
-
-.ligne-zero {
-  stroke: #9aa8b2;
-}
-
-.pic-lendemain {
-  fill: var(--ete);
+.part path {
   stroke: var(--fond);
-  stroke-width: 1;
-}
-
-.pic-autre {
-  fill: var(--hiver);
-  stroke: var(--fond);
-  stroke-width: 1;
-}
-
-.barre-delai {
-  fill: #9cc3e6;
-}
-
-.barre-delai--lendemain {
-  fill: var(--ete);
-}
-
-.trait-fourchette {
-  stroke: var(--texte);
   stroke-width: 2;
 }
 
-.etiquette-barre {
-  fill: var(--texte-2);
-  font-size: 12px;
-  font-weight: 600;
+.part--jour-meme path,
+.camembert__part.part--jour-meme::before {
+  fill: #7fb0d3;
+  background: #7fb0d3;
+}
+
+.part--lendemain path,
+.camembert__part.part--lendemain::before {
+  fill: #b34700;
+  background: #b34700;
+}
+
+.part--deux-jours path,
+.camembert__part.part--deux-jours::before {
+  fill: #a9cbe3;
+  background: #a9cbe3;
+}
+
+.part--plus-tard path,
+.camembert__part.part--plus-tard::before {
+  fill: #d3e3ef;
+  background: #d3e3ef;
+}
+
+.part__texte {
+  fill: #1b1f24;
   font-family: var(--police);
+  font-size: 13px;
+}
+
+.part--lendemain .part__texte {
+  fill: #ffffff;
+}
+
+.part__nom {
+  font-weight: 600;
+}
+
+.camembert__parts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.camembert__part {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  gap: 0 0.75rem;
+  align-items: baseline;
+}
+
+.camembert__part::before {
+  content: "";
+  grid-row: span 2;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 3px;
+  align-self: center;
+}
+
+.camembert__nom {
+  font-weight: 600;
+}
+
+.camembert__valeur {
+  color: var(--texte-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.camembert__part.part--lendemain .camembert__nom,
+.camembert__part.part--lendemain .camembert__valeur {
+  color: #8a3700;
+  font-weight: 700;
+}
+
+.repli {
+  margin-top: 2rem;
+}
+
+.repli__contenu {
+  padding: 0.5rem 0 0;
+}
+
+.repli__contenu p {
+  max-width: 48rem;
 }
 
 /* Accueil sans graphique : espace entre le chapeau et les chiffres */

@@ -1,16 +1,19 @@
-/* Thèse 5 : montée de la Vienne après chaque forte pluie isolée, et jour du plus haut niveau.
+/* Thèse 5 : part des épisodes de forte pluie selon le jour du plus haut niveau de la Vienne.
    Les données viennent de donnees/these5.json, version allégée du fichier produit par scripts/these5_pluie_niveau.py. */
 
 (function () {
   "use strict";
 
   const SOURCE = "donnees/these5.json";
-  const JOURS = ["veille", "jour de pluie", "lendemain", "J+2", "J+3", "J+4", "J+5"];
-  const DELAIS = ["jour même", "lendemain", "J+2", "J+3", "J+4", "J+5"];
+  const PARTS = [
+    { nom: "Jour même", delais: [0], classe: "part--jour-meme" },
+    { nom: "Lendemain", delais: [1], classe: "part--lendemain" },
+    { nom: "2 jours après", delais: [2], classe: "part--deux-jours" },
+    { nom: "De 3 à 5 jours après", delais: [3, 4, 5], classe: "part--plus-tard" }
+  ];
 
   const zone = document.getElementById("graphique");
-  const zoneBarres = document.getElementById("barres");
-  const infobulle = document.getElementById("infobulle");
+  const liste = document.getElementById("camembert-parts");
   const curseur = document.getElementById("seuil");
   const sortieSeuil = document.getElementById("seuil-valeur");
   const repere = document.getElementById("seuil-repere");
@@ -18,7 +21,6 @@
   const nombre = (valeur, decimales) =>
     valeur.toLocaleString("fr-FR", { minimumFractionDigits: decimales, maximumFractionDigits: decimales });
   const pourcent = (part) => nombre(part * 100, 1);
-  const dateFr = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
   function remplir(nom, texte) {
     document.querySelectorAll('[data-valeur="' + nom + '"]').forEach((element) => {
@@ -26,174 +28,120 @@
     });
   }
 
+  /* Arrondi au plus fort reste : chaque part reçoit la partie entière de son pourcentage,
+     puis les points qui manquent pour arriver à 100 vont aux parts qui ont les plus grandes décimales. */
+  function arrondirA100(effectifs) {
+    const total = effectifs.reduce((somme, n) => somme + n, 0);
+    const exacts = effectifs.map((n) => (n / total) * 100);
+    const arrondis = exacts.map(Math.floor);
+    const manque = 100 - arrondis.reduce((somme, n) => somme + n, 0);
+    exacts
+      .map((valeur, i) => ({ i: i, reste: valeur - Math.floor(valeur) }))
+      .sort((a, b) => b.reste - a.reste || a.i - b.i)
+      .slice(0, manque)
+      .forEach((element) => {
+        arrondis[element.i] += 1;
+      });
+    return arrondis;
+  }
+
+  function preparer(g) {
+    const effectifs = PARTS.map((p) => p.delais.reduce((somme, d) => somme + (g.delais[String(d)] || 0), 0));
+    const pourcents = arrondirA100(effectifs);
+    return PARTS.map((p, i) => ({ nom: p.nom, classe: p.classe, n: effectifs[i], pourcent: pourcents[i], total: g.episodes }));
+  }
+
+  function dessiner(parts) {
+    const largeur = Math.min(Math.max(zone.clientWidth, 260), 420);
+    const rayon = largeur / 2 - 18;
+    const angle = d3.pie().sort(null).value((p) => p.n)(parts);
+    const arc = d3.arc().innerRadius(0).outerRadius(rayon);
+    const arcTexte = d3.arc().innerRadius(rayon * 0.5).outerRadius(rayon * 0.92);
+
+    zone.textContent = "";
+    const svg = d3.select(zone).append("svg")
+      .attr("viewBox", [-largeur / 2, -largeur / 2, largeur, largeur].join(" "))
+      .attr("width", largeur).attr("height", largeur)
+      .attr("role", "img").attr("aria-labelledby", "camembert-titre");
+    svg.append("title").attr("id", "camembert-titre")
+      .text("Part des épisodes selon le jour du plus haut niveau : " +
+        parts.map((p) => p.nom.toLowerCase() + " " + p.n + " sur " + p.total + " (" + p.pourcent + " %)").join(", ") + ".");
+
+    const tranches = svg.append("g").selectAll("g").data(angle).join("g")
+      .attr("class", (d) => "part " + d.data.classe)
+      .attr("transform", (d) => {
+        if (d.data.classe !== "part--lendemain") {
+          return null;
+        }
+        const [x, y] = d3.arc().innerRadius(0).outerRadius(12).centroid(d);
+        return "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ")";
+      });
+    tranches.append("path").attr("d", arc);
+
+    /* Le texte n'est écrit dans la part que s'il y tient (au moins 15 % du cercle) ; sinon il reste dans la liste à côté. */
+    tranches.filter((d) => d.endAngle - d.startAngle >= 0.15 * 2 * Math.PI)
+      .append("text")
+      .attr("class", "part__texte")
+      .attr("transform", (d) => "translate(" + arcTexte.centroid(d).map((v) => v.toFixed(1)).join(",") + ")")
+      .attr("text-anchor", "middle")
+      .call((texte) => {
+        texte.append("tspan").attr("x", 0).attr("dy", "-0.5em").attr("class", "part__nom").text((d) => d.data.nom);
+        texte.append("tspan").attr("x", 0).attr("dy", "1.3em")
+          .text((d) => (rayon < 150 ? d.data.pourcent + " %" : d.data.n + " sur " + d.data.total + " · " + d.data.pourcent + " %"));
+      });
+  }
+
+  function remplirListe(parts) {
+    liste.textContent = "";
+    parts.forEach((p) => {
+      const element = document.createElement("li");
+      element.className = "camembert__part " + p.classe;
+      const nom = document.createElement("span");
+      nom.className = "camembert__nom";
+      nom.textContent = p.nom;
+      const valeur = document.createElement("span");
+      valeur.className = "camembert__valeur";
+      valeur.textContent = p.n + " sur " + p.total + " · " + p.pourcent + " %";
+      element.append(nom, " ", valeur);
+      liste.appendChild(element);
+    });
+  }
+
   function choix(etat) {
     return etat.grille[etat.station].find((g) => g.seuil_mm === etat.seuil);
   }
 
-  function remplirTableau(liste) {
-    const corps = document.getElementById("tableau-corps");
-    corps.textContent = "";
-    liste.forEach((e) => {
-      const ligne = corps.insertRow();
-      const entete = document.createElement("th");
-      entete.scope = "row";
-      entete.textContent = dateFr(e.date);
-      ligne.appendChild(entete);
-      ligne.insertCell().textContent = nombre(e.pluie, 1);
-      ligne.insertCell().textContent = nombre(e.veille, 2);
-      ligne.insertCell().textContent = nombre(e.pic, 2);
-      ligne.insertCell().textContent = DELAIS[e.delai];
-    });
-  }
-
-  function dessinerCourbes(g) {
-    const largeur = Math.max(zone.clientWidth, 300);
-    const etroit = largeur < 600;
-    const hauteur = etroit ? 300 : 400;
-    const marges = { haut: 28, droite: 12, bas: 34, gauche: etroit ? 40 : 48 };
-    const valeurs = g.liste.flatMap((e) => e.courbe);
-    const x = d3.scalePoint().domain(d3.range(7)).range([marges.gauche, largeur - marges.droite]).padding(0.25);
-    const y = d3.scaleLinear()
-      .domain([Math.min(0, d3.min(valeurs)), Math.max(0.1, d3.max(valeurs))]).nice()
-      .range([hauteur - marges.bas, marges.haut]);
-    const ligne = d3.line().x((v, i) => x(i)).y((v) => y(v));
-
-    zone.textContent = "";
-    const svg = d3.select(zone).append("svg")
-      .attr("viewBox", "0 0 " + largeur + " " + hauteur)
-      .attr("width", largeur).attr("height", hauteur)
-      .attr("role", "img").attr("aria-labelledby", "courbes-titre courbes-desc");
-    svg.append("title").attr("id", "courbes-titre")
-      .text("Montée de la Vienne au Pont-Neuf, de la veille à cinq jours après chaque forte pluie isolée");
-    svg.append("desc").attr("id", "courbes-desc")
-      .text("La plupart des courbes montent dès le jour de la pluie puis redescendent. Le plus haut niveau tombe le plus souvent le jour même, puis le lendemain. Les valeurs sont dans le tableau des épisodes.");
-
-    svg.append("g").attr("class", "grille")
-      .attr("transform", "translate(" + marges.gauche + ",0)")
-      .call(d3.axisLeft(y).ticks(6).tickSize(-(largeur - marges.gauche - marges.droite)).tickFormat(""));
-    svg.append("line").attr("class", "ligne-zero")
-      .attr("x1", marges.gauche).attr("x2", largeur - marges.droite).attr("y1", y(0)).attr("y2", y(0));
-    svg.append("g").attr("class", "axe")
-      .attr("transform", "translate(" + marges.gauche + ",0)")
-      .call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(6).tickFormat((v) => nombre(v, 1)))
-      .call((a) => a.select(".domain").remove());
-    svg.append("g").attr("class", "axe")
-      .attr("transform", "translate(0," + (hauteur - marges.bas) + ")")
-      .call(d3.axisBottom(x).tickSize(4).tickFormat((i) => (etroit ? ["J-1", "J", "J+1", "J+2", "J+3", "J+4", "J+5"][i] : JOURS[i])));
-    svg.append("text").attr("class", "axe-titre").attr("x", 0).attr("y", 12).text("Montée (m)");
-
-    const groupes = svg.append("g").selectAll("g").data(g.liste).join("g").attr("class", "episode");
-    groupes.append("path").attr("class", "courbe-episode").attr("d", (e) => ligne(e.courbe));
-    groupes.append("path").attr("class", "cible-episode").attr("d", (e) => ligne(e.courbe));
-    svg.append("path").attr("class", "courbe-mediane").attr("d", ligne(g.courbe_mediane));
-
-    const pics = svg.append("g");
-    g.liste.forEach((e) => {
-      const cx = x(e.delai + 1);
-      const cy = y(e.courbe[e.delai + 1]);
-      if (e.delai === 1) {
-        pics.append("circle").attr("class", "pic-lendemain").attr("cx", cx).attr("cy", cy).attr("r", 3.5);
-      } else {
-        pics.append("rect").attr("class", "pic-autre").attr("x", cx - 3).attr("y", cy - 3).attr("width", 6).attr("height", 6);
-      }
-    });
-
-    groupes.on("pointerenter", function (evenement, e) {
-      groupes.classed("est-active", false);
-      d3.select(this).classed("est-active", true).raise();
-      infobulle.textContent = dateFr(e.date) + " : " + nombre(e.pluie, 1) + " mm de pluie. La Vienne monte de " +
-        nombre(e.pic - e.veille, 2) + " m et culmine à " + nombre(e.pic, 2) + " m le " + DELAIS[e.delai] + ".";
-    });
-    svg.on("pointerleave", () => groupes.classed("est-active", false));
-  }
-
-  function dessinerBarres(g) {
-    const largeur = Math.max(zoneBarres.clientWidth, 300);
-    const etroit = largeur < 600;
-    const hauteur = etroit ? 240 : 280;
-    const marges = { haut: 24, droite: 12, bas: 34, gauche: etroit ? 40 : 48 };
-    const total = g.episodes;
-    const donnees = DELAIS.map((nom, i) => ({ nom: nom, i: i, part: (g.delais[String(i)] || 0) / total, n: g.delais[String(i)] || 0 }));
-    const x = d3.scaleBand().domain(d3.range(6)).range([marges.gauche, largeur - marges.droite]).padding(0.28);
-    const y = d3.scaleLinear().domain([0, 0.6]).range([hauteur - marges.bas, marges.haut]);
-
-    zoneBarres.textContent = "";
-    const svg = d3.select(zoneBarres).append("svg")
-      .attr("viewBox", "0 0 " + largeur + " " + hauteur)
-      .attr("width", largeur).attr("height", hauteur)
-      .attr("role", "img").attr("aria-labelledby", "barres-titre");
-    svg.append("title").attr("id", "barres-titre")
-      .text("Part des épisodes selon le jour du plus haut niveau : " +
-        donnees.map((d) => d.nom + " " + pourcent(d.part) + " %").join(", ") + ".");
-
-    svg.append("g").attr("class", "grille")
-      .attr("transform", "translate(" + marges.gauche + ",0)")
-      .call(d3.axisLeft(y).ticks(6).tickSize(-(largeur - marges.gauche - marges.droite)).tickFormat(""));
-    svg.append("g").attr("class", "axe")
-      .attr("transform", "translate(" + marges.gauche + ",0)")
-      .call(d3.axisLeft(y).ticks(6).tickSize(0).tickPadding(6).tickFormat((v) => Math.round(v * 100) + " %"))
-      .call((a) => a.select(".domain").remove());
-    svg.append("g").attr("class", "axe")
-      .attr("transform", "translate(0," + (hauteur - marges.bas) + ")")
-      .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat((i) => (etroit ? ["J", "J+1", "J+2", "J+3", "J+4", "J+5"][i] : DELAIS[i])));
-
-    svg.append("g").selectAll("rect").data(donnees).join("rect")
-      .attr("class", (d) => (d.i === 1 ? "barre-delai barre-delai--lendemain" : "barre-delai"))
-      .attr("x", (d) => x(d.i)).attr("width", x.bandwidth())
-      .attr("y", (d) => y(d.part)).attr("height", (d) => y(0) - y(d.part));
-
-    const centre = x(1) + x.bandwidth() / 2;
-    const f = g.fourchette_lendemain;
-    svg.append("line").attr("class", "trait-fourchette").attr("x1", centre).attr("x2", centre).attr("y1", y(f[0])).attr("y2", y(f[1]));
-    [f[0], f[1]].forEach((v) => {
-      svg.append("line").attr("class", "trait-fourchette").attr("x1", centre - 7).attr("x2", centre + 7).attr("y1", y(v)).attr("y2", y(v));
-    });
-
-    svg.append("line").attr("class", "ligne-seuil")
-      .attr("x1", marges.gauche).attr("x2", largeur - marges.droite).attr("y1", y(0.5)).attr("y2", y(0.5));
-    svg.append("text").attr("class", "etiquette-halo").attr("x", largeur - marges.droite).attr("y", y(0.5) - 6)
-      .attr("text-anchor", "end").text("50 % : seuil de la thèse");
-    svg.append("text").attr("class", "etiquette-seuil").attr("x", largeur - marges.droite).attr("y", y(0.5) - 6)
-      .attr("text-anchor", "end").text("50 % : seuil de la thèse");
-
-    svg.append("g").selectAll("text").data(donnees).join("text")
-      .attr("class", "etiquette-barre")
-      .attr("x", (d) => x(d.i) + (d.i === 1 ? x.bandwidth() / 2 + 10 : x.bandwidth() / 2))
-      .attr("y", (d) => y(d.part) - 6)
-      .attr("text-anchor", (d) => (d.i === 1 ? "start" : "middle"))
-      .text((d) => (d.n ? Math.round(d.part * 100) + " %" : ""));
-  }
-
   function appliquer(etat) {
     const g = choix(etat);
+    const parts = preparer(g);
     sortieSeuil.textContent = etat.seuil;
     repere.hidden = !(etat.seuil === 20 && etat.station === "bellegarde");
     remplir("seuil", etat.seuil);
     remplir("episodes", g.episodes);
+    remplir("lendemain", g.delais["1"] || 0);
     remplir("fortes-pluies", g.fortes_pluies);
     remplir("part", pourcent(g.part_lendemain));
-    remplir("fourchette", pourcent(g.fourchette_lendemain[0]) + " à " + pourcent(g.fourchette_lendemain[1]));
-    remplir("part-jour-meme", pourcent((g.delais["0"] || 0) / g.episodes));
-    remplir("part-j0-j1", pourcent(g.part_jour_meme_ou_lendemain));
+    remplir("fourchette", pourcent(g.fourchette_lendemain[0]) + " et " + pourcent(g.fourchette_lendemain[1]));
     remplir("verdict", g.verdict_regle_d56);
     remplir("avertissement", g.assez_d_episodes ? "" : " Attention : moins de 30 épisodes, ce résultat est fragile.");
-    remplirTableau(g.liste);
-    infobulle.textContent = "";
-    dessinerCourbes(g);
-    dessinerBarres(g);
+    remplir("ecart-isolement", g.ecartes["autre forte pluie à 5 jours"]);
+    remplir("ecart-sec", g.ecartes["pluie à J+1 ou J+2"]);
+    remplir("ecart-donnees", g.ecartes["pluie absente"] + g.ecartes["hauteur absente"]);
+    remplir("ecart-montee", g.ecartes["pas de montée"]);
+    remplirListe(parts);
+    dessiner(parts);
+    etat.parts = parts;
   }
 
   function erreur() {
-    [zone, zoneBarres].forEach((z) => {
-      z.textContent = "";
-      const message = document.createElement("p");
-      message.className = "graphique__attente";
-      message.textContent = "Les données n'ont pas pu être chargées. Ouvrez la page depuis le site en ligne ou un serveur local (par exemple « py -m http.server »), pas en double-cliquant sur le fichier.";
-      z.appendChild(message);
-    });
+    zone.textContent = "";
+    const message = document.createElement("p");
+    message.className = "graphique__attente";
+    message.textContent = "Les données n'ont pas pu être chargées. Ouvrez la page depuis le site en ligne ou un serveur local (par exemple « py -m http.server »), pas en double-cliquant sur le fichier.";
+    zone.appendChild(message);
   }
 
-  if (!zone || !zoneBarres || !curseur || typeof d3 === "undefined") {
+  if (!zone || !liste || !curseur || typeof d3 === "undefined") {
     return;
   }
 
@@ -205,11 +153,14 @@
       return reponse.json();
     })
     .then((donnees) => {
-      const etat = { grille: donnees.grille, station: donnees.resume.principale, seuil: donnees.resume.seuil_mm };
-      const principal = etat.grille[etat.station].find((g) => g.seuil_mm === etat.seuil);
+      const resume = donnees.resume;
+      const etat = { grille: resume.grille, station: resume.principale, seuil: resume.seuil_mm };
+      const principal = choix(etat);
       remplir("part-principale", pourcent(principal.part_lendemain));
+      remplir("part-principale-texte", pourcent(principal.part_lendemain));
       remplir("episodes-principal", principal.episodes);
-      remplir("episodes-lendemain-principal", principal.delais["1"]);
+      remplir("lendemain-principal", principal.delais["1"]);
+      remplir("fourchette-principale", pourcent(principal.fourchette_lendemain[0]) + " et " + pourcent(principal.fourchette_lendemain[1]));
 
       appliquer(etat);
       curseur.addEventListener("input", () => {
@@ -227,8 +178,7 @@
       new ResizeObserver(() => {
         if (Math.abs(zone.clientWidth - largeurPrecedente) > 20) {
           largeurPrecedente = zone.clientWidth;
-          dessinerCourbes(choix(etat));
-          dessinerBarres(choix(etat));
+          dessiner(etat.parts);
         }
       }).observe(zone);
     })

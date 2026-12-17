@@ -42,6 +42,17 @@
     return mk.p < 0.05 ? "nette : le hasard l'explique mal " + p : "peut venir du hasard " + p;
   }
 
+  function phraseTendance(mk) {
+    const p = "(p = " + nombre(mk.p, 3) + ")";
+    if (mk.S === 0) {
+      return "Sur 56 ans, le nombre de crues ne change pas " + p + ".";
+    }
+    const sens = mk.S > 0 ? "augmente" : "baisse";
+    return mk.p < 0.05
+      ? "Sur 56 ans, le nombre de crues " + sens + " nettement : le hasard l'explique mal " + p + "."
+      : "Sur 56 ans, le nombre de crues " + sens + ", mais cela peut venir du hasard " + p + ".";
+  }
+
   function dessiner(etat) {
     const largeur = Math.max(zone.clientWidth, 300);
     const etroit = largeur < 600;
@@ -124,6 +135,7 @@
     remplir("crues-total", r.crues);
     remplir("tendance", tendance(r.mann_kendall));
     remplir("tendance-note", noteTendance(r.mann_kendall));
+    remplir("tendance-phrase", phraseTendance(r.mann_kendall));
     remplirTableau(r.evenements);
 
     if (!etat.calques) {

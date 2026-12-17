@@ -73,36 +73,14 @@
     </section>
 
     <div class="conteneur contenu">
-
     <section class="verdict verdict--nuancee" aria-labelledby="titre-verdict">
       <h2 id="titre-verdict">Verdict : thèse nuancée</h2>
-      <p>L'hiver coule nettement plus fort que l'été : une année sur deux, il coule au moins <span data-valeur="mediane">2,95</span> fois plus fort. Mais tout dépend de ce que l'on appelle « beaucoup ». Si « beaucoup » veut dire 2 fois plus fort, la thèse est confirmée. Si l'on place la barre entre <span data-valeur="marge-bas">2,26</span> et <span data-valeur="marge-haut">3,40</span> fois, nos données ne permettent pas de trancher. Au-delà de <span data-valeur="marge-haut">3,40</span> fois, la thèse serait fausse.</p>
-    </section>
-
-    <section aria-labelledby="titre-chiffres">
-      <h2 id="titre-chiffres" class="visuellement-cache">Chiffres clés</h2>
-      <ul class="chiffres">
-        <li class="chiffre">
-          <span class="chiffre__libelle">Rapport médian hiver / été</span>
-          <span class="chiffre__valeur" data-valeur="mediane">2,95</span>
-          <span class="chiffre__note">une année sur deux, l'hiver coule au moins <span data-valeur="mediane">2,95</span> fois plus fort que l'été</span>
-        </li>
-        <li class="chiffre">
-          <span class="chiffre__libelle">Fourchette probable de ce rapport</span>
-          <span class="chiffre__valeur"><span data-valeur="marge-bas">2,26</span> à <span data-valeur="marge-haut">3,40</span></span>
-          <span class="chiffre__note">avec d'autres années tirées au hasard, le rapport resterait dans cette fourchette 95 fois sur 100</span>
-        </li>
-        <li class="chiffre">
-          <span class="chiffre__libelle">Années au-dessus du seuil de <span data-valeur="seuil">2,0</span></span>
-          <span class="chiffre__valeur"><span data-valeur="annees-seuil">47</span> sur <span data-valeur="annees">63</span></span>
-          <span class="chiffre__note">ce chiffre suit le curseur du graphique (pas de mesures de 1982 à 1993)</span>
-        </li>
-      </ul>
+      <p>Une année sur deux, l'hiver coule au moins <span data-valeur="mediane">2,95</span> fois plus fort que l'été, et ce rapport reste entre <span data-valeur="marge-bas">2,26</span> et <span data-valeur="marge-haut">3,40</span> en tenant compte du hasard. Si « beaucoup » veut dire 2 fois plus, la thèse est vraie. Au-delà de <span data-valeur="marge-bas">2,26</span> fois, nos données ne permettent plus de trancher.</p>
     </section>
 
     <section class="graphique" aria-labelledby="titre-graphique">
       <h2 id="titre-graphique">Le débit d'hiver et d'été, année par année</h2>
-      <p class="graphique__aide">Chaque trait relie l'hiver et l'été d'une même année. Plus le trait est long, plus l'écart est grand. Les années où l'hiver n'atteint pas le seuil sont estompées. Survolez ou touchez une année pour voir ses valeurs.</p>
+      <p class="graphique__aide">L'hiver va de décembre à février, l'été de juin à août. Chaque trait relie l'hiver et l'été d'une même année : plus il est long, plus l'écart est grand. Le curseur fixe ce que veut dire « beaucoup » : les années où l'hiver n'atteint pas ce rapport sont estompées.</p>
 
       <ul class="legende" aria-label="Légende du graphique">
         <li><svg width="12" height="12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="5" class="forme-hiver"/></svg> Hiver (décembre à février)</li>
@@ -124,11 +102,6 @@
         <input type="range" id="seuil" name="seuil" min="1.5" max="3" step="0.1" value="2" aria-describedby="seuil-resultat">
         <div class="curseur__bornes" aria-hidden="true"><span>1,5</span><span>3</span></div>
         <p id="seuil-resultat" class="curseur__resultat" aria-live="polite"><span data-valeur="annees-seuil">47</span> années sur <span data-valeur="annees">63</span> dépassent ce seuil. Verdict avec ce seuil : <strong data-valeur="verdict-seuil">confirmée</strong>.</p>
-        <ul class="zones" aria-label="Verdict selon le seuil">
-          <li class="badge badge--confirmee">Confirmée jusqu'à <span data-valeur="marge-bas">2,26</span> fois</li>
-          <li class="badge badge--nuancee">Nuancée de <span data-valeur="marge-bas">2,26</span> à <span data-valeur="marge-haut">3,40</span> fois</li>
-          <li class="badge badge--refutee">Réfutée au-delà de <span data-valeur="marge-haut">3,40</span> fois</li>
-        </ul>
       </div>
 
       <details class="tableau">
@@ -147,26 +120,15 @@
       </details>
     </section>
 
-    <div class="colonnes">
-      <section aria-labelledby="titre-methode">
-        <h2 id="titre-methode">Notre méthode</h2>
-        <ul class="puces">
-          <li>Hiver : décembre de l'année précédente, janvier et février. Été : juin, juillet et août.</li>
-          <li>Pour chaque année, nous divisons le débit moyen de l'hiver par celui de l'été.</li>
-          <li>Le seuil de 2 a été fixé le 7 décembre 2026, avant tout calcul. Il est plus grand que l'écart habituel entre deux hivers, qui n'est que de <span data-valeur="ecart-hivers">1,51</span> fois.</li>
-          <li>Le verdict repose sur le rapport médian des <span data-valeur="annees">63</span> années et sur sa fourchette probable : nous avons refait le calcul 10 000 fois en tirant les années au hasard.</li>
-        </ul>
-      </section>
-      <section aria-labelledby="titre-limites">
-        <h2 id="titre-limites">Les limites</h2>
-        <ul class="puces">
-          <li>Les barrages, dont celui de Vassivière, soutiennent le débit d'été. L'écart naturel entre les saisons est sans doute plus grand.</li>
-          <li>Le calcul repose sur une seule station, juste en amont de Limoges.</li>
-          <li>La station n'a aucune mesure de 1982 à 1993.</li>
-        </ul>
-      </section>
-    </div>
-
+    <details class="tableau repli">
+      <summary>Comment nous avons compté</summary>
+      <div class="repli__contenu">
+        <p>Pour chaque année, nous divisons le débit moyen de l'hiver par celui de l'été, au Palais-sur-Vienne. Une saison est gardée si au moins 90 % de ses jours sont mesurés, d'où <span data-valeur="annees">63</span> années : la station n'a aucune mesure de 1982 à 1993.</p>
+        <p>Le seuil de 2 a été fixé le 7 décembre 2026, avant tout calcul. Il est plus grand que l'écart habituel entre deux hivers, qui n'est que de <span data-valeur="ecart-hivers">1,51</span> fois.</p>
+        <p>Le verdict repose sur le rapport médian et sur sa fourchette probable : nous avons refait le calcul 10 000 fois en tirant les années au hasard. La thèse est confirmée si toute la fourchette dépasse le seuil, réfutée si elle reste dessous, nuancée sinon.</p>
+        <p>Limites : les barrages, dont celui de Vassivière, soutiennent le débit d'été, donc l'écart naturel entre les saisons est sans doute plus grand. Le calcul repose sur une seule station, juste en amont de Limoges.</p>
+      </div>
+    </details>
 
     <nav class="suite" aria-label="Autres thèses">
       <a href="these-2.html">← Thèse 2</a>
