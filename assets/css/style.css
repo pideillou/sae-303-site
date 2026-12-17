@@ -1493,3 +1493,94 @@ h2 {
     text-align: left;
   }
 }
+
+/* Thèse 5 */
+
+.commandes-these5 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.commandes-these5 .periodes {
+  margin: 0;
+}
+
+.curseur--compact {
+  flex: 1 1 16rem;
+  max-width: 24rem;
+  margin-top: 0;
+}
+
+.graphique__zone--basse {
+  min-height: 12rem;
+}
+
+.courbe-episode {
+  fill: none;
+  stroke: var(--hiver);
+  stroke-width: 1.2;
+  stroke-opacity: 0.22;
+}
+
+.courbe-episode--legende {
+  stroke-opacity: 0.5;
+}
+
+.cible-episode {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 8;
+  cursor: pointer;
+}
+
+.episode.est-active .courbe-episode {
+  stroke: var(--texte);
+  stroke-width: 2.5;
+  stroke-opacity: 1;
+}
+
+.courbe-mediane {
+  fill: none;
+  stroke: var(--nuit);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+
+.ligne-zero {
+  stroke: #9aa8b2;
+}
+
+.pic-lendemain {
+  fill: var(--ete);
+  stroke: var(--fond);
+  stroke-width: 1;
+}
+
+.pic-autre {
+  fill: var(--hiver);
+  stroke: var(--fond);
+  stroke-width: 1;
+}
+
+.barre-delai {
+  fill: #9cc3e6;
+}
+
+.barre-delai--lendemain {
+  fill: var(--ete);
+}
+
+.trait-fourchette {
+  stroke: var(--texte);
+  stroke-width: 2;
+}
+
+.etiquette-barre {
+  fill: var(--texte-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--police);
+}

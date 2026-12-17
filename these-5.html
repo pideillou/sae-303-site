@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thèse 5 : après une forte pluie, la Vienne culmine-t-elle dès le lendemain ? | Eau et climat à Limoges</title>
+  <meta name="description" content="Fortes pluies isolées à Limoges-Bellegarde et Eymoutiers, hauteur de la Vienne au Pont-Neuf, 1999-2025. Verdict réfuté : la rivière culmine le plus souvent le jour même.">
+  <meta name="theme-color" content="#071a26">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/vendor/d3.v7.9.0.min.js" defer></script>
+  <script src="assets/js/these5.js" defer></script>
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <a class="marque" href="index.html">
+        <svg class="marque__logo" width="20" height="24" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M10 1C10 1 2 10.5 2 15.5a8 8 0 0 0 16 0C18 10.5 10 1 10 1Z"/></svg>
+        Eau et climat à Limoges
+      </a>
+      <nav aria-label="Navigation principale">
+        <ul class="navigation">
+          <li><a href="index.html#theses">Les thèses</a></li>
+          <li><a href="index.html#methode">Méthode</a></li>
+          <li><a href="index.html#sources">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <div class="hero">
+      <div class="conteneur hero__interieur">
+        <div>
+        <nav aria-label="Fil d'Ariane">
+          <ol class="ariane">
+            <li><a href="index.html">Accueil</a></li>
+            <li><span aria-current="page">Thèse 5</span></li>
+          </ol>
+        </nav>
+        <section class="introduction" aria-labelledby="titre-these">
+          <p class="statut"><span>Thèse 5</span> <span class="badge badge--refutee">Réfutée</span></p>
+          <h1 id="titre-these">« Après une forte pluie à Limoges, la Vienne atteint son plus haut niveau dès le lendemain »</h1>
+          <p class="chapeau">Nous avons repéré les fortes pluies isolées, d'au moins 20 mm en un jour, de 1999 à 2025, puis cherché le jour où la Vienne monte le plus haut au Pont-Neuf, dans les cinq jours qui suivent.</p>
+        </section>
+        </div>
+        <p class="hero__chiffre"><span class="hero__valeur"><span data-valeur="part-principale">33,8</span>&nbsp;%</span><span class="hero__legende">des pluies font culminer la Vienne le lendemain. Il en faudrait plus de 50&nbsp;%.</span></p>
+      </div>
+    </div>
+
+    <div class="conteneur contenu">
+    <section class="verdict verdict--refutee" aria-labelledby="titre-verdict">
+      <h2 id="titre-verdict">Verdict : thèse réfutée</h2>
+      <p>Le lendemain n'est pas la règle : à peu près une forte pluie sur trois fait culminer la Vienne le lendemain (<span data-valeur="episodes-lendemain-principal">26</span> épisodes sur <span data-valeur="episodes-principal">77</span>). Le cas le plus fréquent est un pic le jour même de la pluie. La rivière réagit donc vite, mais plus tôt que ne le dit la thèse. Avec la pluie d'Eymoutiers, en amont, le verdict est le même.</p>
+    </section>
+
+    <section aria-labelledby="titre-chiffres">
+      <h2 id="titre-chiffres" class="visuellement-cache">Chiffres clés pour la station et le seuil choisis</h2>
+      <ul class="chiffres">
+        <li class="chiffre">
+          <span class="chiffre__libelle">Pics le lendemain</span>
+          <span class="chiffre__valeur"><span data-valeur="part">33,8</span> %</span>
+          <span class="chiffre__note">fourchette probable : <span data-valeur="fourchette">23,4 à 44,2</span> %, toujours sous 50 %</span>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre__libelle">Pics le jour même</span>
+          <span class="chiffre__valeur"><span data-valeur="part-jour-meme">42,9</span> %</span>
+          <span class="chiffre__note">le jour même ou le lendemain : <span data-valeur="part-j0-j1">76,6</span> % des épisodes</span>
+        </li>
+        <li class="chiffre">
+          <span class="chiffre__libelle">Épisodes étudiés</span>
+          <span class="chiffre__valeur" data-valeur="episodes">77</span>
+          <span class="chiffre__note">pluies isolées, sur <span data-valeur="fortes-pluies">223</span> jours d'au moins <span data-valeur="seuil">20</span> mm</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="graphique" aria-labelledby="titre-graphique">
+      <h2 id="titre-graphique">La montée de la Vienne, jour après jour, après chaque forte pluie</h2>
+      <p class="graphique__aide">Chaque fine courbe est une forte pluie : elle montre de combien la Vienne est montée par rapport à la veille. Le point marque le jour de son plus haut niveau. La courbe épaisse suit l'épisode médian. Survolez ou touchez une courbe pour voir sa date.</p>
+
+      <div class="commandes-these5">
+        <fieldset class="periodes">
+          <legend>Pluie mesurée à</legend>
+          <label><input type="radio" name="station" value="bellegarde" checked> Limoges-Bellegarde (décide du verdict)</label>
+          <label><input type="radio" name="station" value="eymoutiers"> Eymoutiers (contrôle, en amont)</label>
+        </fieldset>
+        <div class="curseur curseur--compact">
+          <p class="curseur__libelle"><label for="seuil">Forte pluie à partir de :</label> <output id="seuil-valeur" for="seuil">20</output> mm <span id="seuil-repere" class="curseur__repere">seuil du verdict</span></p>
+          <input type="range" id="seuil" name="seuil" min="15" max="30" step="1" value="20" aria-describedby="seuil-resultat">
+          <div class="curseur__bornes" aria-hidden="true"><span>15 mm</span><span>30 mm</span></div>
+        </div>
+      </div>
+      <p id="seuil-resultat" class="curseur__resultat" aria-live="polite">Avec ce réglage : <span data-valeur="episodes">77</span> épisodes, <span data-valeur="part">33,8</span> % de pics le lendemain. Verdict avec ce réglage : <strong data-valeur="verdict">réfutée</strong>.<span data-valeur="avertissement"></span></p>
+
+      <ul class="legende" aria-label="Légende du graphique">
+        <li><svg width="22" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="courbe-episode courbe-episode--legende"/></svg> Un épisode de pluie</li>
+        <li><svg width="22" height="12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="courbe-mediane"/></svg> Épisode médian</li>
+        <li><svg width="12" height="12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="4.5" class="pic-lendemain"/></svg> Plus haut niveau le lendemain</li>
+        <li><svg width="12" height="12" aria-hidden="true" focusable="false"><rect x="2" y="2" width="8" height="8" class="pic-autre"/></svg> Plus haut niveau un autre jour</li>
+      </ul>
+
+      <figure class="graphique__figure">
+        <div id="graphique" class="graphique__zone">
+          <p class="graphique__attente">Chargement du graphique…</p>
+        </div>
+        <p id="infobulle" class="infobulle" aria-live="polite"></p>
+        <figcaption class="source">Sources : Hub'Eau, données du Service central Vigicrues, hauteur maximale journalière au Pont-Neuf (L040061002), téléchargées le 8 décembre 2026. Météo-France, pluie heure par heure additionnée de 0 h à 24 h UTC, téléchargée le 15 décembre 2026. 1999-2025. Montée en mètres par rapport à la veille de la pluie.</figcaption>
+      </figure>
+    </section>
+
+    <section class="graphique" aria-labelledby="titre-barres">
+      <h2 id="titre-barres">Quel jour la Vienne monte-t-elle le plus haut ?</h2>
+      <p class="graphique__aide">Part des épisodes selon le jour du plus haut niveau. Pour confirmer la thèse, il faudrait que la barre du lendemain et toute sa fourchette dépassent la ligne des 50 %.</p>
+      <figure class="graphique__figure">
+        <div id="barres" class="graphique__zone graphique__zone--basse">
+          <p class="graphique__attente">Chargement du graphique…</p>
+        </div>
+        <figcaption class="source">Le trait sur la barre du lendemain est la fourchette probable : avec d'autres épisodes tirés au hasard, la part resterait dans cette fourchette 95 fois sur 100.</figcaption>
+      </figure>
+
+      <details class="tableau">
+        <summary>Afficher le tableau des épisodes</summary>
+        <div class="tableau__defilement">
+          <table>
+            <caption>Épisodes de forte pluie isolée retenus pour la station et le seuil choisis</caption>
+            <thead>
+              <tr><th scope="col">Jour de pluie</th><th scope="col">Pluie (mm)</th><th scope="col">Hauteur la veille (m)</th><th scope="col">Plus haut niveau (m)</th><th scope="col">Jour du plus haut niveau</th></tr>
+            </thead>
+            <tbody id="tableau-corps">
+              <tr><td colspan="5">Le tableau se remplit au chargement des données.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <div class="colonnes">
+      <section aria-labelledby="titre-methode">
+        <h2 id="titre-methode">Notre méthode</h2>
+        <ul class="puces">
+          <li>Une forte pluie est un jour d'au moins 20 mm, soit 20 litres par mètre carré. À Bellegarde, cela arrive environ 8 jours par an.</li>
+          <li>Nous ne gardons que les pluies isolées : aucune autre forte pluie 5 jours avant ou après, et moins de 5 mm les deux jours suivants. Sinon, un pic le lendemain pourrait venir de la pluie du lendemain.</li>
+          <li>Les journées de pluie et de hauteur vont toutes deux de 0 h à 24 h UTC. Nous avons recalculé la pluie heure par heure pour cela.</li>
+          <li>La thèse est confirmée si toute la fourchette de la part des pics le lendemain dépasse 50 %, réfutée si elle reste sous 50 %, nuancée sinon. Cette règle a été écrite avant le calcul.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="titre-limites">
+        <h2 id="titre-limites">Les limites</h2>
+        <ul class="puces">
+          <li>Les hauteurs sont connues jour par jour : un pic « le lendemain » peut venir quelques heures après une pluie tombée tard le soir.</li>
+          <li>Les grandes crues viennent souvent de plusieurs jours de pluie. Elles sont écartées ici, la thèse est jugée sur des pluies isolées.</li>
+          <li>Un pluviomètre ne mesure pas la pluie sur tout le bassin, d'où le contrôle avec Eymoutiers. Les barrages peuvent aussi retarder ou amortir la montée.</li>
+          <li>À Eymoutiers, à partir de 22 mm, il reste moins d'épisodes et la fourchette touche 50 % : le verdict y devient « nuancée ». Ces réglages ne décident pas du verdict.</li>
+        </ul>
+      </section>
+    </div>
+
+    <nav class="suite" aria-label="Autres thèses">
+      <a href="these-4.html">← Thèse 4</a>
+      <a href="index.html#theses">Toutes les thèses</a>
+    </nav>
+    </div>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur pied__interieur">
+      <div>
+        <p class="pied__auteurs">Justine Segrestan et Paul Pideill</p>
+        <p>BUT MMI, IUT du Limousin. SAÉ 3.03, décembre 2026.</p>
+      </div>
+      <div class="pied__liens">
+        <p>Données : Hub'Eau, Météo-France, Geod'air</p>
+        <p>Code, journaux et IAgraphie dans le dépôt du projet</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
