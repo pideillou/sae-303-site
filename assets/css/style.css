@@ -599,10 +599,103 @@ a:hover {
   font-weight: 600;
 }
 
+/* Curseur en forme de tube d'eau : la partie remplie est l'eau, le bouton est une goutte.
+   --part (de 0 à 1) est mis à jour par assets/js/curseurs.js ; sans JavaScript, le curseur reste utilisable. */
+
 .curseur input[type="range"] {
+  --part: 0.5;
+  --eau: #1d78b4;
+  --eau-claire: #5cc8f2;
+  --tube: #e3edf3;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
   width: 100%;
-  accent-color: var(--accent);
-  margin: 0;
+  height: 2.25rem;
+  margin: 0 0 0.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.curseur input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.875rem;
+  border: 1px solid #b7ccd9;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, var(--eau-claire), var(--eau)) 0 0 / calc(0.875rem + (100% - 1.75rem) * var(--part)) 100% no-repeat,
+    var(--tube);
+  box-shadow: inset 0 1px 2px rgba(7, 26, 38, 0.15);
+}
+
+.curseur input[type="range"]::-moz-range-track {
+  height: 0.875rem;
+  border: 1px solid #b7ccd9;
+  border-radius: 999px;
+  background:
+    var(--tube);
+  box-shadow: inset 0 1px 2px rgba(7, 26, 38, 0.15);
+}
+
+.curseur input[type="range"]::-moz-range-progress {
+  height: 0.875rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--eau-claire), var(--eau));
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+.curseur input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.75rem;
+  height: 2.125rem;
+  margin-top: -0.75rem;
+  border: 0;
+  background: url("../goutte-curseur.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(7, 26, 38, 0.3));
+  transition: transform 0.15s;
+}
+
+.curseur input[type="range"]::-moz-range-thumb {
+  width: 1.75rem;
+  height: 2.125rem;
+  border: 0;
+  border-radius: 0;
+  background: url("../goutte-curseur.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(7, 26, 38, 0.3));
+  transition: transform 0.15s;
+}
+
+.curseur input[type="range"]:hover::-webkit-slider-thumb,
+.curseur input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.curseur input[type="range"]:hover::-moz-range-thumb,
+.curseur input[type="range"]:active::-moz-range-thumb {
+  transform: scale(1.12);
+}
+
+.curseur input[type="range"]:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curseur input[type="range"]::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .curseur input[type="range"]::-moz-range-thumb {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .curseur input[type="range"] {
+    -webkit-appearance: auto;
+    appearance: auto;
+  }
 }
 
 .curseur__bornes {
