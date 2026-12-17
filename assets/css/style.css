@@ -1584,3 +1584,9 @@ h2 {
   font-weight: 600;
   font-family: var(--police);
 }
+
+/* Accueil sans graphique : espace entre le chapeau et les chiffres */
+
+.hero--accueil .stats {
+  margin-top: 2.5rem;
+}
